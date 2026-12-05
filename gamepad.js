@@ -763,6 +763,84 @@
     stick(748, 294, pad.rx, pad.ry, b(BTN_RS));
   };
 
+
+  const ZV_BOUNDS = [127, 111, 946, 685];
+  const zvAtlas = new Image();
+  zvAtlas.src = 'zv-ultimate.png';
+
+  let zvReflections;
+  const zvUltimate = (pad) => {
+    if (!zvAtlas.naturalWidth) return;
+    const active = rgb(0x00bbee), light = withAlpha(active, 100);
+    const b = (bit) => (pad.buttons & bit) !== 0;
+    const shoulder = (right, trigger, amount) => {
+      const width = trigger ? 108 : 184;
+      const left = trigger ? 280 : 278;
+      const x = right ? 1200 - left - width : left;
+      const y = trigger ? 104 : 113;
+      const sx = trigger ? 620 : 50;
+      const sy = 2076 + right * 270;
+      const split = Math.round(264 * (1 - amount));
+      if (split) ctx.drawImage(zvAtlas, sx, sy, width * 3, split, x, y, width, split / 3);
+      if (split < 264) ctx.drawImage(zvAtlas, sx, sy + 540 + split, width * 3, 264 - split, x, y + split / 3, width, (264 - split) / 3);
+    };
+    shoulder(0, true, pad.lt / 255);
+    shoulder(1, true, pad.rt / 255);
+    ctx.drawImage(zvAtlas, 240, 1954, 270, 88, 278, 113, 270, 88);
+    ctx.drawImage(zvAtlas, 520, 1954, 270, 88, 652, 113, 270, 88);
+    ctx.drawImage(zvAtlas, 0, 0, 960, 650, 120, 150, 960, 650);
+    ctx.drawImage(zvAtlas, 0, 650, 960, 650, 120, 150, 960, 650);
+    shoulder(0, false, Number(b(BTN_LB)));
+    shoulder(1, false, Number(b(BTN_RB)));
+
+    const horizontal = Number(b(DPAD_RIGHT)) - Number(b(DPAD_LEFT));
+    const vertical = Number(b(DPAD_DOWN)) - Number(b(DPAD_UP));
+    const direction = 4 + horizontal + 3 * vertical;
+    const u = (direction % 5) * 192, v = 3280 + Math.floor(direction / 5) * 192;
+    ctx.drawImage(zvAtlas, u, v, 192, 192, 377, 321, 192, 192);
+    if (direction !== 4) {
+      if (!zvReflections) {
+        zvReflections = document.createElement('canvas');
+        zvReflections.width = 960;
+        zvReflections.height = 384;
+        const paint = zvReflections.getContext('2d');
+        paint.drawImage(zvAtlas, 0, -3664);
+        paint.globalCompositeOperation = 'source-in';
+        paint.fillStyle = '#00bbee';
+        paint.fillRect(0, 0, 960, 384);
+      }
+      ctx.drawImage(zvReflections, u, v - 3280, 192, 192, 377, 321, 192, 192);
+    }
+
+    for (const [bit, x, y, radius] of [
+      [BTN_Y, 844, 229, 27], [BTN_X, 783, 284, 27],
+      [BTN_B, 913, 294, 27], [BTN_A, 849, 348, 27],
+      [BTN_BACK, 511, 262, 19], [BTN_START, 690, 263, 19],
+    ]) {
+      if (b(bit)) {
+        disc(x, y, radius, light);
+        ring(x, y, radius + 2, active, 5);
+      }
+    }
+
+    for (const [x, y, h, v, click] of [[347, 263, pad.lx, pad.ly, b(BTN_LS)], [734, 399, pad.rx, pad.ry, b(BTN_RS)]]) {
+      const [vx, vy, moved] = cap(0, 0, 1, h, v);
+      const dx = moved ? x + vx * 28 : x;
+      const dy = moved ? y + vy * (vy > 0 ? 48 : 21) : y;
+      const baseX = x === 347 ? 350 : 732;
+      const baseY = y + 32;
+      ctx.drawImage(zvAtlas, 240, 3160, 112, 112, baseX - 56, baseY - 56, 112, 112);
+      for (let i = 0; i <= 16; i++) {
+        const t = i / 16, size = 104 - 18 * t;
+        const sx = baseX + (dx - baseX) * t, sy = baseY + (dy - baseY) * t;
+        ctx.drawImage(zvAtlas, 810, 1954, 112, 112, sx - size / 2, sy - size / 2, size, size);
+      }
+      ctx.drawImage(zvAtlas, 360, 3160, 112, 112, dx - 56, dy - 49, 112, 112);
+      ctx.drawImage(zvAtlas, x === 347 ? 0 : 112, 1954, 112, 112, dx - 56, dy - 56, 112, 112);
+      if (click) ring(dx, dy, 51, active, 5);
+    }
+  };
+
   // ---- input: a real gamepad (standard mapping) or the demo loop
   const STD = [BTN_A, BTN_B, BTN_X, BTN_Y, BTN_LB, BTN_RB, 0, 0, BTN_BACK, BTN_START, BTN_LS, BTN_RS, DPAD_UP, DPAD_DOWN, DPAD_LEFT, DPAD_RIGHT];
   const axis = (v) => Math.round(Math.max(-1, Math.min(1, v || 0)) * 32767);
@@ -803,6 +881,7 @@
     ds4: [ds4, DS4_BOUNDS],
     t8k: [tarantula, T8K_BOUNDS],
     f1: [machenike, F1_BOUNDS],
+    zv: [zvUltimate, ZV_BOUNDS],
   };
   let skin = 'v4pro';
   try { skin = localStorage.getItem('controllin.skin') || skin; } catch (e) { /* private mode */ }
