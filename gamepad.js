@@ -7,7 +7,7 @@
   'use strict';
   const canvas = document.getElementById('padCanvas');
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  let ctx = canvas.getContext('2d');
   const chips = document.querySelectorAll('[data-skin]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -768,10 +768,12 @@
   const zvAtlas = new Image();
   zvAtlas.src = 'zv-ultimate.png';
 
+  const Z = { pressed: rgb(0x00bbee) };
   let zvReflections;
+  let zvReflectionColor;
   const zvUltimate = (pad) => {
     if (!zvAtlas.naturalWidth) return;
-    const active = rgb(0x00bbee), light = withAlpha(active, 100);
+    const active = Z.pressed, light = withAlpha(active, 100);
     const b = (bit) => (pad.buttons & bit) !== 0;
     const shoulder = (right, trigger, amount) => {
       const width = trigger ? 108 : 184;
@@ -799,15 +801,21 @@
     const u = (direction % 5) * 192, v = 3280 + Math.floor(direction / 5) * 192;
     ctx.drawImage(zvAtlas, u, v, 192, 192, 377, 321, 192, 192);
     if (direction !== 4) {
-      if (!zvReflections) {
-        zvReflections = document.createElement('canvas');
-        zvReflections.width = 960;
-        zvReflections.height = 384;
+      const tint = css(active);
+      if (zvReflectionColor !== tint) {
+        if (!zvReflections) {
+          zvReflections = document.createElement('canvas');
+          zvReflections.width = 960;
+          zvReflections.height = 384;
+        }
         const paint = zvReflections.getContext('2d');
+        paint.globalCompositeOperation = 'source-over';
+        paint.clearRect(0, 0, 960, 384);
         paint.drawImage(zvAtlas, 0, -3664);
         paint.globalCompositeOperation = 'source-in';
-        paint.fillStyle = '#00bbee';
+        paint.fillStyle = tint;
         paint.fillRect(0, 0, 960, 384);
+        zvReflectionColor = tint;
       }
       ctx.drawImage(zvReflections, u, v - 3280, 192, 192, 377, 321, 192, 192);
     }
@@ -893,15 +901,15 @@
   chips.forEach((c) => c.addEventListener('click', () => setSkin(c.dataset.skin)));
   setSkin(skin);
 
-  const draw = (pad) => {
+  const draw = (pad, target = canvas, skinName = skin) => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    const w = target.clientWidth, h = target.clientHeight;
+    if (target.width !== Math.round(w * dpr) || target.height !== Math.round(h * dpr)) {
+      target.width = Math.round(w * dpr); target.height = Math.round(h * dpr);
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const [paint, [bx, by, bw, bh]] = SKINS[skin];
+    ctx.clearRect(0, 0, target.width, target.height);
+    const [paint, [bx, by, bw, bh]] = SKINS[skinName];
     const margin = 0.06;
     S = Math.min(w * (1 - 2 * margin) / bw, h * (1 - 2 * margin) / bh);
     const ox = (w - bw * S) / 2 - bx * S, oy = (h - bh * S) / 2 - by * S;
@@ -910,6 +918,29 @@
   };
 
   let visible = true, start = performance.now();
+  const previewSkins = Object.keys(SKINS);
+  const previewColors = [C, V, D, T, M, Z];
+  window.paintControllinGamepad = (target, index, now, values) => {
+    const previousContext = ctx;
+    const previousScale = S;
+    const palette = previewColors[index];
+    const previousColors = {};
+    for (const [id, value] of Object.entries(values)) {
+      const [skinName, part] = id.split('.');
+      const colorPart = part === 'stickring' ? 'ring' : part;
+      if (skinName !== previewSkins[index] || !palette[colorPart]) continue;
+      previousColors[colorPart] = palette[colorPart];
+      palette[colorPart] = rgb(Number.parseInt(value.slice(1), 16));
+    }
+    try {
+      ctx = target.getContext('2d');
+      draw(readPad() || demoPad(reduceMotion ? 0.1 : (now - start) / 1000), target, previewSkins[index]);
+    } finally {
+      Object.assign(palette, previousColors);
+      ctx = previousContext;
+      S = previousScale;
+    }
+  };
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(canvas);
   }

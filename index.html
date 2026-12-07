@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Controllin — клиент Minecraft Bedrock 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62 и 26.63 для геймпада</title>
-  <meta name="description" content="Controllin — клиент для Minecraft Bedrock 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62 и 26.63 с полной поддержкой геймпада: Gamepad Viewer, Keystrokes, Fast Inventory, Replay (только на 26.52), Music Player, Pack Switcher, FreeLook, Zoom, Crosshair, Custom Fog, FPS Boost, Low Latency, Perf Engine (1.16.100.4) и другие модули. PRO — 267.67 ₽ в месяц или 467.67 ₽ за 60 дней, ключ в Telegram-боте @controllinSell_bot.">
+  <title>Controllin — клиент</title>
+  <meta name="description" content="Controllin — клиент для Minecraft Bedrock с поддержкой геймпада.">
   <link rel="canonical" href="https://controllin.ru/">
   <link rel="icon" href="favicon.png?v=3" type="image/png" sizes="64x64">
   <meta name="theme-color" content="#0a0a0b">
-  <meta property="og:title" content="Controllin — Bedrock 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62 и 26.63 с геймпадом">
-  <meta property="og:description" content="Клиент с полной поддержкой геймпада, Gamepad Viewer, Replay на 26.52 и полезными твиками. PRO — 267.67 ₽ в месяц или 467.67 ₽ за 60 дней.">
+  <meta property="og:title" content="Controllin — клиент">
+  <meta property="og:description" content="Controllin — клиент для Minecraft Bedrock с поддержкой геймпада.">
   <meta property="og:url" content="https://controllin.ru/">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="menu-preview.css?v=2">
   <script>
     (function () {
       var l = null;
@@ -24,7 +25,9 @@
     })();
   </script>
   <script src="main.js?v=1" defer></script>
-  <script src="gamepad.js?v=13" defer></script>
+  <script src="gamepad.js?v=14" defer></script>
+  <script src="menu-preview-data.js?v=2" defer></script>
+  <script src="menu-preview.js?v=3" defer></script>
 </head>
 <body>
   <header class="top shell">
@@ -33,6 +36,7 @@
       <span>Controllin</span>
     </a>
     <nav class="nav" aria-label="Навигация">
+      <a href="#menu-preview"><span lang="ru">Меню</span><span lang="en">Menu</span></a>
       <a href="#features"><span lang="ru">Фишки</span><span lang="en">Features</span></a>
       <a href="#modules"><span lang="ru">Модули</span><span lang="en">Modules</span></a>
       <a href="#install"><span lang="ru">Установка</span><span lang="en">Install</span></a>
@@ -65,6 +69,7 @@
             <b><span aria-hidden="true">↓</span> <span lang="ru">Скачать лаунчер</span><span lang="en">Download launcher</span></b>
             <small>Controllin Launcher · Windows</small>
           </a>
+          <a class="preview-jump" href="#menu-preview"><span lang="ru">Попробовать меню</span><span lang="en">Try the menu</span> <span aria-hidden="true">↓</span></a>
         </div>
       </div>
 
@@ -115,6 +120,45 @@
         <a class="pill" href="https://t.me/noizyone" target="_blank" rel="noopener"><i><span lang="ru">разработчик</span><span lang="en">developer</span></i> @noizyone</a>
       </div>
     </div>
+
+    <section class="section shell" id="menu-preview" aria-labelledby="preview-heading">
+      <header class="section-head">
+        <h2 id="preview-heading"><span lang="ru">Меню Controllin</span><span lang="en">Controllin menu</span></h2>
+        <p class="section-lead"><span lang="ru">Модули Minecraft Bedrock 1.1.5. Настройки меняются в браузере.</span><span lang="en">Minecraft Bedrock 1.1.5 modules. Settings apply in your browser.</span></p>
+      </header>
+      <div class="mp-window" data-menu-preview hidden>
+        <div class="mp-bar">
+          <div class="mp-brand"><b>Controllin</b></div>
+          <button type="button" class="mp-grip" aria-label="Move menu" title="Hold to drag"><i aria-hidden="true"></i></button>
+          <div class="mp-bar-actions">
+            <span class="mp-version">v2.7.2 · Minecraft 1.1.5.0</span>
+            <button type="button" class="mp-action mp-visibility" aria-expanded="false" aria-controls="preview-body">+</button>
+          </div>
+        </div>
+        <div class="mp-layout" id="preview-body" hidden inert>
+          <nav class="mp-categories" aria-label="Module categories"></nav>
+          <div class="mp-list">
+            <div class="mp-list-title">
+              <span>Modules</span>
+              <label class="mp-search-wrap">
+                <input class="mp-search" type="search" id="preview-search" placeholder="Find a module" aria-label="Find a module" autocomplete="off" maxlength="80">
+              </label>
+            </div>
+            <div class="mp-list-content"></div>
+          </div>
+          <div class="mp-detail"></div>
+        </div>
+        <div class="mp-footer">
+          <div class="mp-hints"><span><kbd>Arrows</kbd> select</span><span><kbd>Enter</kbd> on/off</span><span><kbd>Tab</kbd> section</span><span><kbd>F12</kbd> open/close</span></div>
+          <div class="mp-footer-actions">
+            <button type="button" class="mp-action" data-preview-page="hud">HUD editor</button>
+            <button type="button" class="mp-action" data-preview-eject>eject</button>
+          </div>
+        </div>
+        <div class="mp-status" role="status"></div>
+      </div>
+      <noscript><p><span lang="ru">Для предпросмотра нужен JavaScript.</span><span lang="en">The menu preview needs JavaScript.</span></p></noscript>
+    </section>
 
     <!-- ======================= FEATURES ======================= -->
     <section class="section shell" id="features">
@@ -295,7 +339,7 @@
 
       <div class="mod-cols">
         <div class="mod-col">
-          <div class="mod-col-head"><span lang="ru">БЕСПЛАТНО</span><span lang="en">FREE</span><b>34</b></div>
+          <div class="mod-col-head"><span lang="ru">БЕСПЛАТНО</span><span lang="en">FREE</span><b>38</b></div>
           <ul class="mods">
             <li><b>AltTabFix</b><span lang="ru">игра продолжает работать в фоне при Alt+Tab без автопаузы</span><span lang="en">keeps the game running in the background when you Alt+Tab</span></li>
             <li><b>No Render</b><span lang="ru">скрывает большинство частиц и оставляет частицы критических ударов</span><span lang="en">hides most particles and keeps critical hit particles visible</span></li>
@@ -307,6 +351,8 @@
             <li><b>Gamepad Battery</b><span lang="ru">заряд геймпада на экране: DualShock 4 / DualSense в процентах, Xbox по уровням</span><span lang="en">gamepad charge on screen: DualShock 4 / DualSense in percent, Xbox in levels</span></li>
             <li><b>Keep Cursor Pos</b><span lang="ru">курсор на том же месте после повторного открытия инвентаря</span><span lang="en">cursor stays put when you reopen the inventory</span></li>
             <li><b>Java Inventory Hotkeys</b><span lang="ru">клавиши 1–9 перемещают стопку под курсором в слот хотбара или меняют её местами с его содержимым, как в Java Edition</span><span lang="en">press 1–9 to move the stack under the cursor to a hotbar slot or swap it with the stack already there, just like in Java Edition</span></li>
+            <li><b>Quick Slots</b><span lang="ru">мгновенно переключает слоты хотбара по клавишам 1–9 (1.1.5)</span><span lang="en">instantly switches hotbar slots when you press 1–9 (1.1.5)</span></li>
+            <li><b>Hit and Use</b><span lang="ru">позволяет использовать предметы и ставить блоки без прерывания атаки (1.1.5)</span><span lang="en">use items and place blocks without interrupting attacks (1.1.5)</span></li>
             <li><b>Item Delay Fix</b><span lang="ru">без задержки 200 мс после удара</span><span lang="en">no 200 ms delay after an attack</span></li>
             <li><b>No Cam Reset</b><span lang="ru">камера не трясётся при уроне</span><span lang="en">the camera doesn't shake when you take damage</span></li>
             <li><b>No Hurt Cam</b><span lang="ru">камера не трясётся при уроне, работает и на 1.21.114</span><span lang="en">no camera shake when hurt, also works on 1.21.114</span></li>
@@ -320,6 +366,8 @@
             <li><b>FPS Counter</b><span lang="ru">FPS, время кадра и сколько стоят оверлеи</span><span lang="en">fps, frame time and overlay cost</span></li>
             <li><b>Hitbox</b><span lang="ru">хитбоксы сущностей, как F3 + B в Java</span><span lang="en">entity hitboxes, like F3 + B in Java</span></li>
             <li><b>Stretched Screen</b><span lang="ru">растяжение экрана: шире обзор, ничего не обрезается по бокам</span><span lang="en">stretched screen: wider view, nothing cut off at the sides</span></li>
+            <li><b>No Dynamic FOV</b><span lang="ru">сохраняет угол обзора при изменении скорости движения (1.1.5)</span><span lang="en">keeps the field of view steady when movement speed changes (1.1.5)</span></li>
+            <li><b>Skybox</b><span lang="ru">отображает небо из активного ресурспака (1.1.5)</span><span lang="en">renders the sky from an active resource pack (1.1.5)</span></li>
             <li><b>Java Debug Menu</b><span lang="ru">F3-экран как в Java: версия, FPS, XYZ, блок, чанк, направление, скорость, память, CPU, GPU</span><span lang="en">Java-style F3 screen: version, FPS, XYZ, block, chunk, facing, speed, memory, CPU, GPU</span></li>
             <li><b>Tab List</b><span lang="ru">список игроков по Tab, сортировка по имени, xuid</span><span lang="en">player list on Tab, sorted by name, xuid</span></li>
             <li><b>Keystrokes</b><span lang="ru">показывает на экране нажатия клавиш и кнопок мыши</span><span lang="en">shows key presses and mouse clicks on screen</span></li>
@@ -334,7 +382,7 @@
           </ul>
         </div>
         <div class="mod-col pro-col">
-          <div class="mod-col-head">PRO · 267.67 ₽ / <span lang="ru">мес</span><span lang="en">mo</span><b>24</b></div>
+          <div class="mod-col-head">PRO · 267.67 ₽ / <span lang="ru">мес</span><span lang="en">mo</span><b>25</b></div>
           <ul class="mods">
             <li><b>Gamepad Viewer</b><span lang="ru">нажатия геймпада на экране, скины и цвета</span><span lang="en">gamepad inputs on screen, skins and colours</span></li>
             <li><b>Fast Inventory</b><span lang="ru">инвентарь открывается мгновенно</span><span lang="en">the inventory opens instantly</span></li>
@@ -357,6 +405,7 @@
             <li><b>Pack Switcher</b><span lang="ru">смена личных ресурспаков прямо в игре (Настройки → Глобальные ресурсы)</span><span lang="en">switch personal resource packs in-game (Settings → Global Resources)</span></li>
             <li><b>Minimal GUI Scale</b><span lang="ru">минимальный размер интерфейса</span><span lang="en">the smallest GUI scale</span></li>
             <li><b>Self Nametag</b><span lang="ru">свой ник над головой от третьего лица</span><span lang="en">your own nametag in third person</span></li>
+            <li><b>Cosmetics</b><span lang="ru">крылья и эффекты, которые видят другие игроки с Controllin через Controllin Tag</span><span lang="en">wings and effects that other Controllin players can see through Controllin Tag</span></li>
             <li><b>Fullscreen Key</b><span lang="ru">полный экран по F11 или кнопке геймпада (1.16.100.4)</span><span lang="en">fullscreen on F11 or a gamepad button (1.16.100.4)</span></li>
             <li><b>FreeLook</b><span lang="ru">осмотр без поворота игрока, не поддерживается на 1.16.100.4</span><span lang="en">look around without turning the player (not on 1.16.100.4)</span></li>
             <li><b>Compact Chat</b><span lang="ru">склеивает повторяющиеся сообщения в одну строку со счётчиком (xN)</span><span lang="en">stacks repeated chat messages into one line with an (xN) counter</span></li>
@@ -428,7 +477,7 @@
           <p class="price-legal"><span lang="ru">Оплачивая, вы принимаете <a href="https://telegra.ph/PUBLICHNAYA-OFERTA-08-12-15" target="_blank" rel="noopener">пользовательское соглашение</a> и <a href="https://telegra.ph/POLITIKA-KONFIDENCIALNOSTI-08-12-99" target="_blank" rel="noopener">политику конфиденциальности</a>.</span><span lang="en">By paying you accept the <a href="https://telegra.ph/PUBLICHNAYA-OFERTA-08-12-15" target="_blank" rel="noopener">user agreement</a> and the <a href="https://telegra.ph/POLITIKA-KONFIDENCIALNOSTI-08-12-99" target="_blank" rel="noopener">privacy policy</a>.</span></p>
         </div>
         <ul class="pro-list">
-          <li><span lang="ru">Все PRO-модули: Gamepad Viewer, Fast Inventory, Back Sprint, Replay (только на 26.52), Crosshair, CPS Counter, Custom Fog, Weather, Motion Blur, Chunk Animator, Low HP, No Overlay, Hit Color, Quick Turn, Vibration, Music Player, Pack Switcher, Minimal GUI Scale, Self Nametag, FreeLook, Compact Chat, Fullscreen Key, Shaders (1.16.100.4) и Teleport Sync.</span><span lang="en">All PRO modules: Gamepad Viewer, Fast Inventory, Back Sprint, Replay (26.52 only), Crosshair, CPS Counter, Custom Fog, Weather, Motion Blur, Chunk Animator, Low HP, No Overlay, Hit Color, Quick Turn, Vibration, Music Player, Pack Switcher, Minimal GUI Scale, Self Nametag, FreeLook, Compact Chat, Fullscreen Key, Shaders (1.16.100.4) and Teleport Sync.</span></li>
+          <li><span lang="ru">Все PRO-модули: Gamepad Viewer, Fast Inventory, Back Sprint, Replay (только на 26.52), Crosshair, CPS Counter, Custom Fog, Weather, Motion Blur, Chunk Animator, Low HP, No Overlay, Hit Color, Quick Turn, Vibration, Music Player, Pack Switcher, Minimal GUI Scale, Self Nametag, FreeLook, Compact Chat, Fullscreen Key, Shaders (1.16.100.4), Teleport Sync и Cosmetics.</span><span lang="en">All PRO modules: Gamepad Viewer, Fast Inventory, Back Sprint, Replay (26.52 only), Crosshair, CPS Counter, Custom Fog, Weather, Motion Blur, Chunk Animator, Low HP, No Overlay, Hit Color, Quick Turn, Vibration, Music Player, Pack Switcher, Minimal GUI Scale, Self Nametag, FreeLook, Compact Chat, Fullscreen Key, Shaders (1.16.100.4), Teleport Sync and Cosmetics.</span></li>
           <li><span lang="ru">Бесплатные модули остаются бесплатными — PRO только добавляет.</span><span lang="en">Free modules stay free — PRO only adds on top.</span></li>
           <li><span lang="ru">Как купить: открой <a href="https://t.me/controllinSell_bot" target="_blank" rel="noopener">@controllinSell_bot</a> в Telegram — оплата и выдача ключа там же. Ключ привязан к одному ПК.</span><span lang="en">How to buy: open <a href="https://t.me/controllinSell_bot" target="_blank" rel="noopener">@controllinSell_bot</a> on Telegram — payment and the key are handled there. The key is bound to one PC.</span></li>
           <li><span lang="ru">Подписка на месяц, продление — в том же боте. Ключ проверяется онлайн, поэтому PRO работает только с интернетом.</span><span lang="en">A one-month subscription, renewed in the same bot. The key is checked online, so PRO needs an internet connection.</span></li>
