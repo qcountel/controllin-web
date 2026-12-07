@@ -467,6 +467,10 @@
   .mp-window { transform: none; }
 }
 
+@media (max-width: 760px) {
+  #menu-preview, a[href="#menu-preview"] { display: none; }
+}
+
 @media (max-width: 680px) {
   .mp-bar { grid-template-columns: minmax(0, 1fr) auto; height: 40px; }
   .mp-grip { display: none; }
