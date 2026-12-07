@@ -5,17 +5,17 @@
   const data = window.ControllinMenuPreview;
   if (!root || !data) return;
 
-  const { categories, themes, settings, skinNames, native, motion } = data;
+  const { categories, themes, settings, skinNames, native, previews, featured } = data;
   const modules = data.modules.map(([id, name, category, access], index) => ({
     id, name: id === 'menu_settings' ? 'Menu Settings' : name, category, access, index,
   }));
-  const featured = ['gamepad_viewer', 'crosshair', 'fps_counter', 'motion_blur', 'hitbox', 'fullbright', 'zoom', 'cps_counter'];
   const catalog = new Map(Array.from(document.querySelectorAll('#modules .mods li'), row => [
     row.querySelector('b').textContent, ['ru', 'en'].map(lang => row.querySelector('[lang="' + lang + '"]').textContent),
   ]));
-  catalog.set('No Cam Reset', ['Сохраняет поворот камеры при коррекции со стороны сервера.', 'Keeps your camera rotation during server corrections.']);
-  catalog.set('Fullscreen Key', ['Переключает полноэкранный режим по F11 или кнопке геймпада.', 'Toggles fullscreen with F11 or a gamepad button.']);
+  catalog.set('No Cam Reset', ['Сервер больше не разворачивает камеру.', 'Keeps your camera rotation during server corrections.']);
   catalog.set('Ping Fix', ['Настройки очереди отправки и диагностики пинга.', 'Send queue settings and ping diagnostics.']);
+  catalog.set('GUI Scaler', ['Настройка масштаба интерфейса Minecraft.', 'Adjusts the Minecraft GUI scale.']);
+  catalog.set('Shaders', ['Встроенные шейдеры с пресетами качества.', 'Built-in shaders with quality presets.']);
 
   const search = root.querySelector('.mp-search');
   const categoryNav = root.querySelector('.mp-categories');
@@ -24,17 +24,20 @@
   const detail = root.querySelector('.mp-detail');
   const status = root.querySelector('.mp-status');
   const hudButton = root.querySelector('[data-preview-page="hud"]');
+  const proPill = root.querySelector('[data-preview-pro]');
   const visibilityButton = root.querySelector('.mp-visibility');
   const layout = root.querySelector('.mp-layout');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const easing = 'cubic-bezier(.215,.61,.355,1)';
-  const motionImage = new Image();
   const animatedArt = new Set();
-  const storageKey = 'controllin.menu-preview.native';
+  const clipUrls = new Map();
+  let motionBuffer = null;
+  let motionLoading = false;
+  const storageKey = 'controllin.menu-preview.121';
   const defaultHud = {
     fps_counter: [14, 14], ping_counter: [84, 14], cps_counter: [14, 30], keystrokes: [19, 78],
     gamepad_viewer: [80, 77], gamepad_battery: [85, 30], module_list: [85, 50],
-    java_debug: [26, 50], tab_list: [50, 22], controllin_tag: [51, 38],
+    java_debug: [26, 50], tab_list: [50, 22], controllin_tag: [51, 38], music_player: [18, 86],
   };
   const tr = text => text.split('|').at(-1);
   const description = (module, lang = 'en') => (lang === 'ru' && catalog.get(module.name)?.[0]) || native[module.id][0];
@@ -56,7 +59,7 @@
   function cleanState(raw = {}) {
     const result = { version: 1, enabled: {}, values: {}, binds: {}, hud: {} };
     for (const { id, access } of modules) {
-      if (access !== 'settings') {
+      if (access !== 'settings' && access !== 'soon') {
         result.enabled[id] = typeof raw.enabled?.[id] === 'boolean' ? raw.enabled[id] : false;
         if (validKey(raw.binds?.[id])) result.binds[id] = raw.binds[id];
       }
@@ -113,17 +116,28 @@
     return state.values[id][field] ?? settings[id]?.find(option => option.id === field)?.value;
   }
 
+  function contrastInk(hex) {
+    const n = Number.parseInt(hex.slice(1), 16);
+    const toLin = c => {
+      const s = c / 255;
+      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    };
+    const lum = 0.2126 * toLin((n >> 16) & 255) + 0.7152 * toLin((n >> 8) & 255) + 0.0722 * toLin(n & 255);
+    return lum > 0.28 ? '#101012' : '#ffffff';
+  }
+
   function setAppearance() {
     const style = ['modern', 'pixel', 'erase'][get('menu_settings', 'style')];
     const palette = Object.entries(themes)[get('menu_settings', 'theme')];
     const accent = style === 'erase' ? get('menu_settings', 'eraseAccent') : palette[1];
-    const backgrounds = ['#100b0d', '#0a0d13', '#090f0c', '#0d0a14', '#151006', '#101114', '#150e13'];
+    const backgrounds = ['#100b0d', '#0a0d13', '#090f0c', '#0d0a14', '#110d08', '#0e0f11', '#120b0f'];
     const surface = style === 'erase' ? get('menu_settings', 'eraseBackground') : backgrounds[get('menu_settings', 'theme')];
     const position = get('menu_settings', 'position');
     root.dataset.style = style;
     root.dataset.layout = get('menu_settings', 'layout') ? 'grid' : 'list';
     root.dataset.position = ['center', 'center', 'left', 'right', 'left', 'right', 'left', 'center', 'right'][position];
     root.style.setProperty('--mp-accent', accent);
+    root.style.setProperty('--mp-on-accent', contrastInk(accent));
     root.style.setProperty('--mp-base', surface);
     root.style.setProperty('--mp-scale', get('menu_settings', 'scale'));
     root.style.setProperty('--mp-width', get('menu_settings', 'width'));
@@ -271,7 +285,7 @@
   }
 
   function updatePressed(module) {
-    const enabled = state.enabled[module.id];
+    const enabled = Boolean(state.enabled[module.id]);
     for (const node of root.querySelectorAll('[data-toggle-module="' + module.id + '"]')) {
       node.setAttribute('aria-checked', String(enabled));
       if (node.classList.contains('mp-action')) node.textContent = tr(enabled ? 'Включён|Enabled' : 'Выключен|Disabled');
@@ -279,6 +293,7 @@
   }
 
   function toggleModule(module) {
+    if (module.access === 'soon' || module.access === 'settings') return;
     if (module.access === 'pro' && !showPro) { openPro(); return; }
     state.enabled[module.id] = !state.enabled[module.id];
     save();
@@ -296,23 +311,33 @@
     node.dataset.toggleModule = module.id;
     node.setAttribute('role', 'switch');
     node.setAttribute('aria-label', module.name);
-    node.setAttribute('aria-checked', String(state.enabled[module.id]));
+    node.setAttribute('aria-checked', String(Boolean(state.enabled[module.id])));
     if (inDetail) node.className = 'mp-switch';
     return node;
   }
 
   function setAtlasFrame(art, module) {
-    const frame = module.index * 2 + Number(state.enabled[module.id]);
-    art.style.backgroundPosition = (frame % 8 / 7 * 100) + '% ' + (Math.floor(frame / 8) / 13 * 100) + '%';
+    const base = native[module.id][1];
+    if (base === null || base === undefined) return;
+    const frame = base + Number(Boolean(state.enabled[module.id]));
+    const { w, h, cols, tw, th, gx, gy } = previews.idle;
+    const col = frame % cols;
+    const row = Math.floor(frame / cols);
+    const idleLayer = art.firstElementChild;
+    if (idleLayer) {
+      idleLayer.style.backgroundPosition = (col * (tw + gx) / (w - tw) * 100) + '% ' + (row * (th + gy) / (h - th) * 100) + '%';
+    }
   }
 
   function nativeArt(module) {
-    if (!native[module.id][1]) return null;
+    if (native[module.id][1] === null || native[module.id][1] === undefined) return null;
     const art = make('div', 'mp-native-art');
     art.dataset.art = module.id;
     art.setAttribute('aria-hidden', 'true');
+    const idleLayer = make('span', 'mp-idle-layer');
+    art.append(idleLayer);
     setAtlasFrame(art, module);
-    if (motion.clips[module.id]) animatedArt.add(art);
+    if (previews.clips[module.id]) animatedArt.add(art);
     return art;
   }
 
@@ -320,12 +345,22 @@
     previewStarted = performance.now();
   }
 
+  function getClipUrl(offset, length) {
+    let url = clipUrls.get(offset);
+    if (!url && motionBuffer) {
+      url = URL.createObjectURL(new Blob([new Uint8Array(motionBuffer, offset, length)], { type: 'image/png' }));
+      clipUrls.set(offset, url);
+    }
+    return url;
+  }
+
   function paintModuleMotion(now) {
     for (const art of animatedArt) {
       if (!art.isConnected) { animatedArt.delete(art); continue; }
       const id = art.dataset.art;
-      const clip = id === selected && !reducedMotion.matches && motionImage.naturalWidth
-        ? motion.clips[id][Number(Boolean(state.enabled[id]))] : null;
+      const entry = previews.clips[id];
+      const clip = id === selected && !reducedMotion.matches && motionBuffer && entry
+        ? entry[Number(Boolean(state.enabled[id]))] : null;
       if (!clip) {
         if (art.classList.contains('is-animated')) {
           art.classList.remove('is-animated');
@@ -333,13 +368,38 @@
         }
         continue;
       }
-      const [start, count, period, once] = clip;
+      const [offset, length, pngW, pngH, cols, tw, th, x, y, lw, lh, count, period, once] = clip;
+      const url = getClipUrl(offset, length);
+      if (!url) continue;
       const elapsed = Math.max(0, now - previewStarted);
-      const phase = once ? Math.min(elapsed, period) : elapsed % period;
-      const frame = start + Math.min(count - 1, Math.floor(phase * count / period));
+      let phase;
+      if (id === 'gamepad_cursor_speed') {
+        const angle = elapsed * Math.PI / (period * 1.3);
+        phase = period * (1 - Math.cos(angle)) * 0.5;
+      } else {
+        phase = once ? Math.min(elapsed, period) : elapsed % period;
+      }
+      const frame = Math.min(count - 1, Math.floor(phase * count / period));
+      const col = frame % cols;
+      const row = Math.floor(frame / cols);
+      let layer = art.querySelector('.mp-motion-layer');
+      if (!layer) {
+        layer = make('span', 'mp-motion-layer');
+        art.append(layer);
+      }
+      if (layer.dataset.clipOffset !== String(offset)) {
+        layer.dataset.clipOffset = String(offset);
+        layer.style.left = (x / lw * 100) + '%';
+        layer.style.top = (y / lh * 100) + '%';
+        layer.style.width = (tw / lw * 100) + '%';
+        layer.style.height = (th / lh * 100) + '%';
+        layer.style.backgroundImage = 'url("' + url + '")';
+        layer.style.backgroundSize = (pngW / tw * 100) + '% ' + (pngH / th * 100) + '%';
+      }
+      const px = pngW > tw ? (col * (tw + 2)) / (pngW - tw) * 100 : 0;
+      const py = pngH > th ? (row * (th + 2)) / (pngH - th) * 100 : 0;
+      layer.style.backgroundPosition = px + '% ' + py + '%';
       art.classList.add('is-animated');
-      art.style.backgroundPosition = (frame % motion.columns / (motion.columns - 1) * 100)
-        + '% ' + (Math.floor(frame / motion.columns) / (motion.rows - 1) * 100) + '%';
     }
   }
 
@@ -351,6 +411,7 @@
     listContent.replaceChildren(rows);
     for (const module of items) {
       const row = make('div', 'mp-row');
+      if (module.access === 'soon') row.dataset.soon = 'true';
       const item = button('', 'mp-module', event => {
         selected = module.id;
         startPreview();
@@ -369,9 +430,13 @@
       item.setAttribute('aria-pressed', String(module.id === selected));
       item.append(make('span', 'mp-module-title', module.name), make('span', 'mp-card-description', description(module)));
       row.append(item);
-      if (module.access === 'pro' && !showPro) {
+      if (module.access === 'soon') {
+        row.append(make('span', 'mp-soon', 'Скоро'));
+      } else if (module.access === 'pro' && !showPro) {
         row.append(button('PRO', 'mp-pro mp-pro-button', () => { item.click(); openPro(); }));
-      } else if (module.access !== 'settings') row.append(moduleSwitch(module));
+      } else if (module.access !== 'settings') {
+        row.append(moduleSwitch(module));
+      }
       const art = nativeArt(module);
       if (art) item.append(art);
       rows.append(row);
@@ -549,11 +614,15 @@
     }
     const head = titleBlock(module.name, description(module));
     detail.append(head);
+    if (module.access === 'soon') {
+      detail.append(make('p', 'mp-soon-note', 'Скоро'));
+      return;
+    }
     if (module.id === 'menu_settings') {
       detail.append(menuSettings(module));
       return;
     }
-    if (sampleFor[module.id] || native[module.id][1]) {
+    if (sampleFor[module.id] || (native[module.id][1] !== null && native[module.id][1] !== undefined)) {
       const sample = make('div', 'mp-sample');
       if (module.id === 'keystrokes') {
         sample.tabIndex = 0;
@@ -631,7 +700,7 @@
   }
 
   function renderConfigs() {
-    detail.append(titleBlock('Game version 1.1.5', 'Browser preview configs'));
+    detail.append(titleBlock('Game version 1.21.114', 'Browser preview configs'));
     const profilesList = make('div', 'mp-profile-list');
     const form = make('form', 'mp-config-actions');
     const nameField = make('input', 'mp-config-name');
@@ -807,6 +876,65 @@
     return listNode;
   }
 
+  function demoMusicPlayer() {
+    const card = make('div', 'mp-music-sample');
+    const eq = make('div', 'mp-music-eq');
+    for (const height of [42, 85, 60, 96, 52, 78, 38, 68]) {
+      const bar = make('i');
+      bar.style.height = height + '%';
+      eq.append(bar);
+    }
+    const info = make('div', 'mp-music-info');
+    info.append(make('b', '', 'Satie - Gymnopédie No. 1'));
+    const notes = [];
+    if (get('music_player', 'sky')) notes.push('sky lyrics');
+    if (get('music_player', 'bass')) notes.push('bass ' + get('music_player', 'bassStrength') + '%');
+    notes.push('vol ' + get('music_player', 'volume') + '%');
+    info.append(make('span', '', notes.join(' · ')));
+    card.append(eq, info);
+    return card;
+  }
+
+  function demoPerfEngine() {
+    const card = make('div', 'mp-perf-sample');
+    const pills = make('div', 'mp-perf-pills');
+    for (const [label, active] of [
+      ['HUD Cache', get('perf_engine', 'hudCache')],
+      ['Entity Culling', get('perf_engine', 'entityCulling')],
+      ['Font & Nametags', true],
+    ]) {
+      const pill = make('span', 'mp-perf-pill', label);
+      pill.classList.toggle('is-on', Boolean(active));
+      pills.append(pill);
+    }
+    card.append(pills);
+    return card;
+  }
+
+  function demoReplay() {
+    const speeds = ['0.25×', '0.5×', '1×', '2×', '4×'];
+    const card = make('div', 'mp-replay-sample');
+    const top = make('div', 'mp-replay-top');
+    const badge = make('span', 'mp-replay-badge', '● REC / PLAY');
+    const speed = make('b', '', speeds[get('replay', 'speed')]);
+    top.append(badge, speed);
+    const track = make('div', 'mp-replay-track');
+    track.classList.toggle('has-keys', Boolean(get('replay', 'keyframes')));
+    const fill = make('i', 'mp-replay-fill');
+    track.append(fill);
+    if (get('replay', 'keyframes')) {
+      for (const pos of [18, 44, 72]) {
+        const key = make('span', 'mp-replay-key');
+        key.style.left = pos + '%';
+        track.append(key);
+      }
+    }
+    const meta = ['01:14 / 03:40', 'FOV ' + get('replay', 'fov') + '°'];
+    if (get('replay', 'freeCam')) meta.push('Free cam');
+    card.append(top, track, make('span', 'mp-replay-meta', meta.join(' · ')));
+    return card;
+  }
+
   const sampleFor = {
     keystrokes: demoKeys,
     crosshair: demoCrosshair,
@@ -816,7 +944,7 @@
     ping_counter: () => make('b', 'mp-counter', get('ping_counter', 'mode') ? '39 ms' : '42 ms'),
     gamepad_battery: () => make('b', 'mp-counter', [get('gamepad_battery', 'name') && 'V4 Pro', '▰▰▰▱', get('gamepad_battery', 'level') && '75%'].filter(Boolean).join(' ')),
     module_list: demoModuleList,
-    java_debug: () => make('span', 'mp-counter', 'Minecraft 1.1.5 · XYZ: 128 / 64 / 256' + (get('java_debug', 'hardware') ? ' · 144 FPS' : '')),
+    java_debug: () => make('span', 'mp-counter', 'Minecraft 1.21.114 · XYZ: 128 / 64 / 256' + (get('java_debug', 'hardware') ? ' · 144 FPS' : '')),
     tab_list: () => make('span', 'mp-counter', 'Tab · Controllin  ▂▃▅'),
     controllin_tag: () => {
       const tag = make('span', 'mp-counter', get('controllin_tag', 'style') ? '◆ Controllin' : '[Controllin]');
@@ -849,6 +977,9 @@
       target.style.opacity = get('hit_color', 'strength') / 100;
       return target;
     },
+    music_player: demoMusicPlayer,
+    perf_engine: demoPerfEngine,
+    replay: demoReplay,
   };
 
   function refreshSample() {
@@ -860,7 +991,7 @@
       return;
     }
     const item = sampleFor[selected]();
-    if (selected !== 'low_hp' && selected !== 'controllin_tag' && selected !== 'gamepad_viewer') {
+    if (selected !== 'low_hp' && selected !== 'controllin_tag' && selected !== 'gamepad_viewer' && selected !== 'music_player' && selected !== 'perf_engine' && selected !== 'replay') {
       item.style.fontSize = (get(selected, 'size') ?? 1) + 'em';
     }
     if (selected === 'gamepad_viewer') item.style.width = Math.min(100, 75 * get(selected, 'size')) + '%';
@@ -932,6 +1063,10 @@
     search.setAttribute('aria-label', search.placeholder);
     hudButton.textContent = tr('Редактор HUD|HUD editor');
     hudButton.setAttribute('aria-pressed', String(page === 'hud'));
+    if (proPill) {
+      proPill.classList.toggle('is-active', showPro);
+      proPill.textContent = showPro ? 'PRO' : 'PRO · 267.67 ₽';
+    }
     updateVisibility();
     renderCategories();
     if (page === 'modules') renderList();
@@ -940,6 +1075,7 @@
     startPreview();
   }
 
+  if (proPill) proPill.addEventListener('click', openPro);
   hudButton.addEventListener('click', () => changePage(page === 'hud' ? 'modules' : 'hud'));
   visibilityButton.addEventListener('click', toggleVisibility);
   root.querySelector('[data-preview-eject]').addEventListener('click', () => { if (!collapsed) toggleVisibility(); });
@@ -1006,7 +1142,7 @@
     }
     if (page === 'modules' && event.key === 'Enter' && event.target.matches('[data-module]')) {
       const module = modules.find(item => item.id === event.target.dataset.module);
-      if (module.access !== 'settings') {
+      if (module.access !== 'settings' && module.access !== 'soon') {
         event.preventDefault();
         toggleModule(module);
         return;
@@ -1038,7 +1174,14 @@
   let openedOnScreen = false;
   function onScreen() {
     if (collapsed) return;
-    if (!reducedMotion.matches && !motionImage.getAttribute('src')) motionImage.src = 'menu-preview-motion.webp';
+    if (!reducedMotion.matches && !motionBuffer && !motionLoading) {
+      motionLoading = true;
+      fetch('menu-preview-121-motion.bin')
+        .then(res => res.ok ? res.arrayBuffer() : null)
+        .then(buf => { motionBuffer = buf; })
+        .catch(() => {})
+        .finally(() => { motionLoading = false; });
+    }
     if (openedOnScreen) return;
     openedOnScreen = true;
     startPreview();

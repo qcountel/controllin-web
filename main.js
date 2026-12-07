@@ -12,4 +12,97 @@
   setLang(root.getAttribute('data-lang') === 'en' ? 'en' : 'ru');
   const y = document.getElementById('year');
   if (y) y.textContent = String(new Date().getFullYear());
+
+  const snowBtn = document.querySelector('[data-toggle-snow]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let storedSnow = null;
+  try { storedSnow = localStorage.getItem('controllin.snow'); } catch (e) {}
+  let snowOn = storedSnow ? storedSnow === 'on' : !reduceMotion;
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'snow-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+
+  let w = 0, h = 0, dpr = 1, flakes = [], raf = 0, last = 0;
+
+  const spawn = (randomY) => {
+    const depth = Math.random();
+    return {
+      x: Math.random() * w,
+      y: randomY ? Math.random() * h : -10 - Math.random() * 40,
+      r: 0.9 + depth * 2.1,
+      vy: 16 + depth * 36,
+      vx: -6 + Math.random() * 14,
+      phase: Math.random() * Math.PI * 2,
+      sway: 6 + depth * 14,
+      alpha: 0.14 + depth * 0.42,
+    };
+  };
+
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    const target = Math.max(22, Math.min(68, Math.round((w * h) / 28000)));
+    while (flakes.length < target) flakes.push(spawn(true));
+    if (flakes.length > target) flakes.length = target;
+  };
+
+  const tick = (now) => {
+    if (!snowOn || document.hidden) { raf = 0; return; }
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
+    last = now;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      f.y += f.vy * dt;
+      f.x += (f.vx + Math.sin(now * 0.0008 + f.phase) * f.sway) * dt;
+      if (f.y > h + 10) {
+        flakes[i] = spawn(false);
+        continue;
+      }
+      if (f.x < -10) f.x = w + 10;
+      else if (f.x > w + 10) f.x = -10;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(220,238,255,${f.alpha.toFixed(3)})`;
+      ctx.fill();
+    }
+    raf = requestAnimationFrame(tick);
+  };
+
+  const syncSnow = () => {
+    canvas.hidden = !snowOn;
+    if (snowBtn) {
+      snowBtn.classList.toggle('active', snowOn);
+      snowBtn.setAttribute('aria-pressed', String(snowOn));
+    }
+    if (snowOn && !document.hidden) {
+      if (!w) resize();
+      last = 0;
+      if (!raf) raf = requestAnimationFrame(tick);
+    } else if (raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  };
+
+  if (snowBtn) {
+    snowBtn.addEventListener('click', () => {
+      snowOn = !snowOn;
+      try { localStorage.setItem('controllin.snow', snowOn ? 'on' : 'off'); } catch (e) {}
+      syncSnow();
+    });
+  }
+  window.addEventListener('resize', () => { if (snowOn) resize(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && snowOn && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+  });
+  syncSnow();
 })();

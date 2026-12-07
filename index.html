@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://controllin.ru/">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=12">
   <link rel="stylesheet" href="menu-preview.css?v=5">
   <script>
     (function () {
@@ -24,10 +24,10 @@
       document.documentElement.setAttribute('lang', l);
     })();
   </script>
-  <script src="main.js?v=1" defer></script>
-  <script src="gamepad.js?v=14" defer></script>
-  <script src="menu-preview-data.js?v=2" defer></script>
-  <script src="menu-preview.js?v=3" defer></script>
+  <script src="main.js?v=2" defer></script>
+  <script src="gamepad.js?v=15" defer></script>
+  <script src="menu-preview-data.js?v=4" defer></script>
+  <script src="menu-preview.js?v=5" defer></script>
 </head>
 <body>
   <header class="top shell">
@@ -45,8 +45,11 @@
       <a href="#refund"><span lang="ru">Возврат</span><span lang="en">Refunds</span></a>
       <a href="#support"><span lang="ru">Поддержка</span><span lang="en">Support</span></a>
     </nav>
-    <div class="lang" role="group" aria-label="Язык / Language">
-      <button type="button" data-set-lang="ru">RU</button><span>/</span><button type="button" data-set-lang="en">EN</button>
+    <div class="top-tools">
+      <button type="button" class="snow-toggle" data-toggle-snow aria-pressed="true" aria-label="Снег / Snow" title="Снег / Snow">❄</button>
+      <div class="lang" role="group" aria-label="Язык / Language">
+        <button type="button" data-set-lang="ru">RU</button><span>/</span><button type="button" data-set-lang="en">EN</button>
+      </div>
     </div>
   </header>
 
@@ -60,8 +63,8 @@
           <span lang="en">Bedrock<br><em>with a gamepad.</em></span>
         </h1>
         <p class="hero-lead">
-          <span lang="ru">Управляй всем меню Controllin с геймпада. Показывай нажатия в Gamepad Viewer, записывай повторы на 26.52 и настраивай интерфейс под себя.</span>
-          <span lang="en">Control the entire Controllin menu with a gamepad. Show your inputs in Gamepad Viewer, record replays on 26.52 and customise your interface.</span>
+          <span lang="ru">Управляй всем меню Controllin с геймпада. Показывай нажатия в Gamepad Viewer, записывай повторы на 26.x и 1.16 и настраивай интерфейс под себя.</span>
+          <span lang="en">Control the entire Controllin menu with a gamepad. Show your inputs in Gamepad Viewer, record replays on 26.x and 1.16 and customise your interface.</span>
         </p>
 
         <div class="downloads">
@@ -106,6 +109,7 @@
     <div class="hero-meta shell">
       <div class="versions">
         <span class="label"><span lang="ru">Поддерживаемые версии</span><span lang="en">Supported versions</span></span>
+        <span class="ver">1.1.5</span>
         <span class="ver">1.16.100.4</span>
         <span class="ver">1.21.114</span>
         <span class="ver"><span lang="ru">26.х (от 26.52)</span><span lang="en">26.x (from 26.52)</span></span>
@@ -116,7 +120,6 @@
         <a class="pill" href="https://t.me/cntrlln" target="_blank" rel="noopener"><span lang="ru">Канал Controllin</span><span lang="en">Controllin channel</span> ↗</a>
         <a class="pill" href="https://t.me/controllinSell_bot" target="_blank" rel="noopener"><i>PRO</i> @controllinSell_bot</a>
         <a class="pill" href="https://t.me/anx1ous" target="_blank" rel="noopener"><i><span lang="ru">создатель</span><span lang="en">creator</span></i> @anx1ous</a>
-        <a class="pill" href="https://t.me/nigger1790" target="_blank" rel="noopener"><i><span lang="ru">создатель</span><span lang="en">creator</span></i> @k4ties</a>
         <a class="pill" href="https://t.me/noizyone" target="_blank" rel="noopener"><i><span lang="ru">разработчик</span><span lang="en">developer</span></i> @noizyone</a>
       </div>
     </div>
@@ -124,14 +127,14 @@
     <section class="section shell" id="menu-preview" aria-labelledby="preview-heading">
       <header class="section-head">
         <h2 id="preview-heading"><span lang="ru">Меню Controllin</span><span lang="en">Controllin menu</span></h2>
-        <p class="section-lead"><span lang="ru">Модули Minecraft Bedrock 1.1.5. Настройки меняются в браузере.</span><span lang="en">Minecraft Bedrock 1.1.5 modules. Settings apply in your browser.</span></p>
+        <p class="section-lead"><span lang="ru">Модули Minecraft Bedrock 1.21.114. Настройки меняются в браузере.</span><span lang="en">Minecraft Bedrock 1.21.114 modules. Settings apply in your browser.</span></p>
       </header>
       <div class="mp-window" data-menu-preview hidden>
         <div class="mp-bar">
-          <div class="mp-brand"><b>Controllin</b></div>
+          <div class="mp-brand"><b>Controllin</b><button type="button" class="mp-pro-pill" data-preview-pro>PRO · 267.67 ₽</button></div>
           <button type="button" class="mp-grip" aria-label="Move menu" title="Hold to drag"><i aria-hidden="true"></i></button>
           <div class="mp-bar-actions">
-            <span class="mp-version">v2.7.2 · Minecraft 1.1.5.0</span>
+            <span class="mp-version">v2.7.2 · Minecraft 1.21.114</span>
             <button type="button" class="mp-action mp-visibility" aria-expanded="false" aria-controls="preview-body">+</button>
           </div>
         </div>
@@ -199,8 +202,8 @@
           <div class="num">04</div>
           <h3>Replay <b class="tag">PRO</b></h3>
           <p>
-            <span lang="ru">Запись и просмотр реплеев: клиент пишет пакеты сессии, а потом проигрывает их в отдельном временном мире. Своя камера, перемотка и скорость 0.25×–4×. Пока доступен только на 26.52.</span>
-            <span lang="en">Record and watch replays: the client captures session packets and plays them back in a separate temporary world. Free camera, seeking and 0.25×–4× speed. Currently available only on 26.52.</span>
+            <span lang="ru">Запись и просмотр реплеев: клиент пишет пакеты сессии, а потом проигрывает их в отдельном временном мире. Своя камера, перемотка и скорость 0.25×–4×. Доступен на 26.x и 1.16.</span>
+            <span lang="en">Record and watch replays: the client captures session packets and plays them back in a separate temporary world. Free camera, seeking and 0.25×–4× speed. Available on 26.x and 1.16.</span>
           </p>
         </article>
         <article class="feature">
@@ -352,16 +355,16 @@
             <li><b>Keep Cursor Pos</b><span lang="ru">курсор на том же месте после повторного открытия инвентаря</span><span lang="en">cursor stays put when you reopen the inventory</span></li>
             <li><b>Java Inventory Hotkeys</b><span lang="ru">клавиши 1–9 перемещают стопку под курсором в слот хотбара или меняют её местами с его содержимым, как в Java Edition</span><span lang="en">press 1–9 to move the stack under the cursor to a hotbar slot or swap it with the stack already there, just like in Java Edition</span></li>
             <li><b>Quick Slots</b><span lang="ru">мгновенно переключает слоты хотбара по клавишам 1–9 (1.1.5)</span><span lang="en">instantly switches hotbar slots when you press 1–9 (1.1.5)</span></li>
-            <li><b>Hit and Use</b><span lang="ru">позволяет использовать предметы и ставить блоки без прерывания атаки (1.1.5)</span><span lang="en">use items and place blocks without interrupting attacks (1.1.5)</span></li>
+            <li><b>Hit and Use</b><span lang="ru">позволяет использовать предметы без прерывания атаки (1.1.5)</span><span lang="en">use items without interrupting attacks (1.1.5)</span></li>
             <li><b>Item Delay Fix</b><span lang="ru">без задержки 200 мс после удара</span><span lang="en">no 200 ms delay after an attack</span></li>
             <li><b>No Cam Reset</b><span lang="ru">камера не трясётся при уроне</span><span lang="en">the camera doesn't shake when you take damage</span></li>
-            <li><b>No Hurt Cam</b><span lang="ru">камера не трясётся при уроне, работает и на 1.21.114</span><span lang="en">no camera shake when hurt, also works on 1.21.114</span></li>
+            <li><b>No Hurt Cam</b><span lang="ru">камера не трясётся при уроне</span><span lang="en">no camera shake when hurt</span></li>
             <li><b>Hide Recipes</b><span lang="ru">без книги рецептов</span><span lang="en">no recipe book</span></li>
             <li><b>Auto Sprint</b><span lang="ru">бег без зажатия кнопки</span><span lang="en">sprints for you</span></li>
             <li><b>VSync</b><span lang="ru">вертикальная синхронизация в один клик</span><span lang="en">toggle vsync in one click</span></li>
             <li><b>FPS Boost</b><span lang="ru">игра первой получает процессор и видеокарту, без энергосбережения Windows</span><span lang="en">the game gets the CPU and the GPU first, no Windows power throttling</span></li>
             <li><b>Low Latency</b><span lang="ru">снижает задержку ввода: настройки очереди кадров, плавности их вывода и обработки коротких нажатий на геймпаде</span><span lang="en">reduces input lag with settings for the frame queue, frame pacing and short gamepad taps</span></li>
-            <li><b>Perf Engine</b><span lang="ru">только 1.16.100.4. HUD Optimization кэширует 2D-интерфейс. Модуль ускоряет отрисовку текста и ников, а Entity Culling пропускает сущности за блоками и вне поля зрения. В загруженных локациях FPS может вырасти до 2 раз.</span><span lang="en">1.16.100.4 only. HUD Optimization caches the 2D interface. The module speeds up text and nametag rendering, while Entity Culling skips entities hidden by blocks or outside the camera's view. FPS can be up to 2× higher in busy areas.</span></li>
+            <li><b>Perf Engine</b><span lang="ru">HUD Optimization кэширует 2D-интерфейс. Модуль ускоряет отрисовку текста и ников, а Entity Culling пропускает сущности за блоками и вне поля зрения. В загруженных локациях FPS может вырасти до 2 раз (1.16.100.4).</span><span lang="en">HUD Optimization caches the 2D interface. The module speeds up text and nametag rendering, while Entity Culling skips entities hidden by blocks or outside the camera's view. FPS can be up to 2× higher in busy areas (1.16.100.4).</span></li>
             <li><b>Fullbright</b><span lang="ru">максимальная яркость</span><span lang="en">maximum gamma</span></li>
             <li><b>FPS Counter</b><span lang="ru">FPS, время кадра и сколько стоят оверлеи</span><span lang="en">fps, frame time and overlay cost</span></li>
             <li><b>Hitbox</b><span lang="ru">хитбоксы сущностей, как F3 + B в Java</span><span lang="en">entity hitboxes, like F3 + B in Java</span></li>
@@ -377,7 +380,7 @@
             <li><b>Console</b><span lang="ru">окно отладочной консоли</span><span lang="en">debug console window</span></li>
             <li><b>CPS Limiter</b><span lang="ru">ограничивает CPS для мыши (ЛКМ/ПКМ) и геймпада (атака/использование)</span><span lang="en">caps clicks per second for mouse (LMB/RMB) and gamepad (attack/use)</span></li>
             <li><b>Ping Counter</b><span lang="ru">пинг до сервера</span><span lang="en">ping to the server you are playing on</span></li>
-            <li><b>Ping Fix</b><span lang="ru">Оптимизирует отправку пакетов, чтобы снизить пинг и сгладить скачки задержки на серверах (1.16.100.4 и 1.21.114.1).</span><span lang="en">Optimises packet delivery to help lower server ping and reduce latency spikes (1.16.100.4 and 1.21.114.1).</span></li>
+            <li><b>Ping Fix</b><span lang="ru">Оптимизирует отправку пакетов, чтобы снизить пинг и сгладить скачки задержки на серверах (1.1.5, 1.16.100.4 и 1.21.114.1).</span><span lang="en">Optimises packet delivery to help lower server ping and reduce latency spikes (1.1.5, 1.16.100.4 and 1.21.114.1).</span></li>
             <li><b>Zoom</b><span lang="ru">приближение по удержанию клавиши или кнопки геймпада</span><span lang="en">hold a key or gamepad button to zoom in</span></li>
           </ul>
         </div>
@@ -387,7 +390,7 @@
             <li><b>Gamepad Viewer</b><span lang="ru">нажатия геймпада на экране, скины и цвета</span><span lang="en">gamepad inputs on screen, skins and colours</span></li>
             <li><b>Fast Inventory</b><span lang="ru">инвентарь открывается мгновенно</span><span lang="en">the inventory opens instantly</span></li>
             <li><b>Back Sprint</b><span lang="ru">бег назад</span><span lang="en">sprint backward</span></li>
-            <li><b>Replay</b><span lang="ru">запись и просмотр реплеев, своя камера (только 26.52)</span><span lang="en">record and watch replays, free camera (26.52 only)</span></li>
+            <li><b>Replay</b><span lang="ru">запись и просмотр реплеев, своя камера (26.x и 1.16)</span><span lang="en">record and watch replays, free camera (26.x and 1.16)</span></li>
             <li><b>Crosshair</b><span lang="ru">свой прицел: форма, цвет, размер</span><span lang="en">custom crosshair: shape, colour, size</span></li>
             <li><b>CPS Counter</b><span lang="ru">клики в секунду: мышь и геймпад</span><span lang="en">clicks per second: mouse and gamepad</span></li>
             <li><b>Custom Fog</b><span lang="ru">свой цвет и плотность тумана</span><span lang="en">own fog colour and density</span></li>
@@ -406,7 +409,7 @@
             <li><b>Minimal GUI Scale</b><span lang="ru">минимальный размер интерфейса</span><span lang="en">the smallest GUI scale</span></li>
             <li><b>Self Nametag</b><span lang="ru">свой ник над головой от третьего лица</span><span lang="en">your own nametag in third person</span></li>
             <li><b>Cosmetics</b><span lang="ru">крылья и эффекты, которые видят другие игроки с Controllin через Controllin Tag</span><span lang="en">wings and effects that other Controllin players can see through Controllin Tag</span></li>
-            <li><b>Fullscreen Key</b><span lang="ru">полный экран по F11 или кнопке геймпада (1.16.100.4)</span><span lang="en">fullscreen on F11 or a gamepad button (1.16.100.4)</span></li>
+            <li><b>Fullscreen Key</b><span lang="ru">полный экран по F11 или кнопке геймпада (1.16.100.4 и 1.1.5)</span><span lang="en">fullscreen on F11 or a gamepad button (1.16.100.4 and 1.1.5)</span></li>
             <li><b>FreeLook</b><span lang="ru">осмотр без поворота игрока, не поддерживается на 1.16.100.4</span><span lang="en">look around without turning the player (not on 1.16.100.4)</span></li>
             <li><b>Compact Chat</b><span lang="ru">склеивает повторяющиеся сообщения в одну строку со счётчиком (xN)</span><span lang="en">stacks repeated chat messages into one line with an (xN) counter</span></li>
           </ul>
@@ -422,8 +425,8 @@
       </header>
       <div class="inside">
         <div><h3><span lang="ru">Своё меню</span><span lang="en">Own menu</span></h3><p><span lang="ru">Меню на egui поверх DirectX 11, на 1.21.114, 26.52, 26.60, 26.62 и 26.63 — через мост DirectX 11on12. Работает с мышью, клавиатурой и геймпадом, открывается по Insert / F12 или двойному START. Есть стиль оформления Pixel: пиксельный шрифт и квадратные элементы.</span><span lang="en">An egui menu on top of DirectX 11, on 1.21.114, 26.52, 26.60, 26.62 and 26.63 through a DirectX 11on12 bridge. Works with mouse, keyboard and gamepad, opens on Insert / F12 or double START. Includes the Pixel style: a pixel font and square widgets.</span></p></div>
-        <div><h3><span lang="ru">Шесть версий</span><span lang="en">Six versions</span></h3><p><span lang="ru">Один клиент под 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62 и 26.63: лаунчер сам скачивает сборку под твою версию игры, все четыре 26.x (26.52 / 26.60 / 26.62 / 26.63) в одной сборке, один DLL.</span><span lang="en">One client for 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62 and 26.63: the launcher downloads the build for your game version, all four 26.x (26.52 / 26.60 / 26.62 / 26.63) in one build, one DLL.</span></p></div>
-        <div><h3>Replay</h3><p><span lang="ru">Запись сессии в файл, список записей и просмотр в отдельном временном мире — со своей камерой и скоростью. Только на 26.52.</span><span lang="en">Session recording to a file, a recording picker and playback in a separate temporary world — with a free camera and speed control. Available only on 26.52.</span></p></div>
+        <div><h3><span lang="ru">Семь версий</span><span lang="en">Seven versions</span></h3><p><span lang="ru">Один клиент под 1.1.5, 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62 и 26.63: лаунчер сам скачивает сборку под твою версию игры, все четыре 26.x (26.52 / 26.60 / 26.62 / 26.63) в одной сборке, один DLL.</span><span lang="en">One client for 1.1.5, 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62 and 26.63: the launcher downloads the build for your game version, all four 26.x (26.52 / 26.60 / 26.62 / 26.63) in one build, one DLL.</span></p></div>
+        <div><h3>Replay</h3><p><span lang="ru">Запись сессии в файл, список записей и просмотр в отдельном временном мире — со своей камерой и скоростью. Доступен на 26.x и 1.16.</span><span lang="en">Session recording to a file, a recording picker and playback in a separate temporary world — with a free camera and speed control. Available on 26.x and 1.16.</span></p></div>
         <div><h3><span lang="ru">Конфиги</span><span lang="en">Configs</span></h3><p><span lang="ru">Включённые модули, бинды, цвета и ползунки сохраняются и подхватываются при следующем запуске. У каждой версии игры своя папка конфигов, экспорт и импорт — через обычное окно выбора файла.</span><span lang="en">Enabled modules, binds, colours and sliders are saved and loaded on the next start. Each game version has its own config folder, export and import go through a regular file dialog.</span></p></div>
         <div><h3><span lang="ru">Лаунчер</span><span lang="en">Launcher</span></h3><p><span lang="ru">Лаунчер Controllin сам запускает игру, скачивает свежую версию клиента из GitHub-релизов, выдаёт нужные права и подключает клиент.</span><span lang="en">The Controllin Launcher starts the game, downloads the latest client from GitHub releases, sets the needed permissions and loads the client.</span></p></div>
         <div><h3><span lang="ru">Оверлеи</span><span lang="en">Overlays</span></h3><p><span lang="ru">HUD-редактор: любой оверлей перетаскивается и масштабируется прямо в игре.</span><span lang="en">HUD editor: every overlay can be dragged and scaled right in game.</span></p></div>
@@ -477,7 +480,7 @@
           <p class="price-legal"><span lang="ru">Оплачивая, вы принимаете <a href="https://telegra.ph/PUBLICHNAYA-OFERTA-08-12-15" target="_blank" rel="noopener">пользовательское соглашение</a> и <a href="https://telegra.ph/POLITIKA-KONFIDENCIALNOSTI-08-12-99" target="_blank" rel="noopener">политику конфиденциальности</a>.</span><span lang="en">By paying you accept the <a href="https://telegra.ph/PUBLICHNAYA-OFERTA-08-12-15" target="_blank" rel="noopener">user agreement</a> and the <a href="https://telegra.ph/POLITIKA-KONFIDENCIALNOSTI-08-12-99" target="_blank" rel="noopener">privacy policy</a>.</span></p>
         </div>
         <ul class="pro-list">
-          <li><span lang="ru">Все PRO-модули: Gamepad Viewer, Fast Inventory, Back Sprint, Replay (только на 26.52), Crosshair, CPS Counter, Custom Fog, Weather, Motion Blur, Chunk Animator, Low HP, No Overlay, Hit Color, Quick Turn, Vibration, Music Player, Pack Switcher, Minimal GUI Scale, Self Nametag, FreeLook, Compact Chat, Fullscreen Key, Shaders (1.16.100.4), Teleport Sync и Cosmetics.</span><span lang="en">All PRO modules: Gamepad Viewer, Fast Inventory, Back Sprint, Replay (26.52 only), Crosshair, CPS Counter, Custom Fog, Weather, Motion Blur, Chunk Animator, Low HP, No Overlay, Hit Color, Quick Turn, Vibration, Music Player, Pack Switcher, Minimal GUI Scale, Self Nametag, FreeLook, Compact Chat, Fullscreen Key, Shaders (1.16.100.4), Teleport Sync and Cosmetics.</span></li>
+          <li><span lang="ru">Все PRO-модули: Gamepad Viewer, Fast Inventory, Back Sprint, Replay (26.x и 1.16), Crosshair, CPS Counter, Custom Fog, Weather, Motion Blur, Chunk Animator, Low HP, No Overlay, Hit Color, Quick Turn, Vibration, Music Player, Pack Switcher, Minimal GUI Scale, Self Nametag, FreeLook, Compact Chat, Fullscreen Key, Shaders (1.16.100.4), Teleport Sync и Cosmetics.</span><span lang="en">All PRO modules: Gamepad Viewer, Fast Inventory, Back Sprint, Replay (26.x and 1.16), Crosshair, CPS Counter, Custom Fog, Weather, Motion Blur, Chunk Animator, Low HP, No Overlay, Hit Color, Quick Turn, Vibration, Music Player, Pack Switcher, Minimal GUI Scale, Self Nametag, FreeLook, Compact Chat, Fullscreen Key, Shaders (1.16.100.4), Teleport Sync and Cosmetics.</span></li>
           <li><span lang="ru">Бесплатные модули остаются бесплатными — PRO только добавляет.</span><span lang="en">Free modules stay free — PRO only adds on top.</span></li>
           <li><span lang="ru">Как купить: открой <a href="https://t.me/controllinSell_bot" target="_blank" rel="noopener">@controllinSell_bot</a> в Telegram — оплата и выдача ключа там же. Ключ привязан к одному ПК.</span><span lang="en">How to buy: open <a href="https://t.me/controllinSell_bot" target="_blank" rel="noopener">@controllinSell_bot</a> on Telegram — payment and the key are handled there. The key is bound to one PC.</span></li>
           <li><span lang="ru">Подписка на месяц, продление — в том же боте. Ключ проверяется онлайн, поэтому PRO работает только с интернетом.</span><span lang="en">A one-month subscription, renewed in the same bot. The key is checked online, so PRO needs an internet connection.</span></li>
@@ -494,11 +497,11 @@
       <div class="faq">
         <details>
           <summary><span lang="ru">На каких версиях работает?</span><span lang="en">Which game versions are supported?</span></summary>
-          <p><span lang="ru">Minecraft Bedrock 1.16.100.4, 1.21.114 (1.21.114.01), 26.52 (1.26.52.3), 26.60 (1.26.60.5), 26.62 (1.26.62.1) и 26.63 (1.26.63.1) для Windows. FreeLook не работает на 1.16.100.4.</span><span lang="en">Minecraft Bedrock 1.16.100.4, 1.21.114 (1.21.114.01), 26.52 (1.26.52.3), 26.60 (1.26.60.5), 26.62 (1.26.62.1) and 26.63 (1.26.63.1) for Windows. FreeLook does not work on 1.16.100.4.</span></p>
+          <p><span lang="ru">Minecraft Bedrock 1.1.5, 1.16.100.4, 1.21.114 (1.21.114.01), 26.52 (1.26.52.3), 26.60 (1.26.60.5), 26.62 (1.26.62.1) и 26.63 (1.26.63.1) для Windows. FreeLook не работает на 1.16.100.4.</span><span lang="en">Minecraft Bedrock 1.1.5, 1.16.100.4, 1.21.114 (1.21.114.01), 26.52 (1.26.52.3), 26.60 (1.26.60.5), 26.62 (1.26.62.1) and 26.63 (1.26.63.1) for Windows. FreeLook does not work on 1.16.100.4.</span></p>
         </details>
         <details>
           <summary><span lang="ru">Чем отличаются версии?</span><span lang="en">How do the versions differ?</span></summary>
-          <p><span lang="ru">Клиент один и тот же, лаунчер сам берёт сборку под твою игру. Replay пока доступен только на 26.52, а Fullscreen Key — только на 1.16.100.4.</span><span lang="en">It's the same client, the launcher picks the build for your game. Replay is currently available only on 26.52, and Fullscreen Key is available only on 1.16.100.4.</span></p>
+          <p><span lang="ru">Клиент один и тот же, лаунчер сам берёт сборку под твою игру. Replay доступен на 26.x и 1.16, а Fullscreen Key — на 1.16.100.4 и 1.1.5.</span><span lang="en">It's the same client, the launcher picks the build for your game. Replay is available on 26.x and 1.16, and Fullscreen Key is available on 1.16.100.4 and 1.1.5.</span></p>
         </details>
         <details>
           <summary><span lang="ru">Нужен ли геймпад?</span><span lang="en">Do I need a gamepad?</span></summary>
@@ -553,7 +556,7 @@
           <ul class="pro-list no">
             <li><span lang="ru"><b>Не понравилась функция.</b> PRO работает, но какая-то функция не понравилась, не подошла или вы передумали.</span><span lang="en"><b>You didn't like a feature.</b> PRO works, but a feature didn't suit you or you changed your mind.</span></li>
             <li><span lang="ru"><b>Ключ уже работал.</b> PRO успешно активировался и работал.</span><span lang="en"><b>The key already worked.</b> PRO was activated and worked.</span></li>
-            <li><span lang="ru"><b>Неподходящие условия.</b> Не Windows, версия игры не из списка (1.16.100.4, 1.21.114, 26.52, 26.60, 26.62, 26.63), нет интернета, антивирус блокирует лаунчер, а добавить его в исключения вы не хотите.</span><span lang="en"><b>Unsupported setup.</b> Not Windows, a game version outside the list (1.16.100.4, 1.21.114, 26.52, 26.60, 26.62, 26.63), no internet, or your antivirus blocks the launcher and you won't add an exception.</span></li>
+            <li><span lang="ru"><b>Неподходящие условия.</b> Не Windows, версия игры не из списка (1.1.5, 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62, 26.63), нет интернета, антивирус блокирует лаунчер, а добавить его в исключения вы не хотите.</span><span lang="en"><b>Unsupported setup.</b> Not Windows, a game version outside the list (1.1.5, 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62, 26.63), no internet, or your antivirus blocks the launcher and you won't add an exception.</span></li>
             <li><span lang="ru"><b>Нарушение правил.</b> Передача или перепродажа ключа, взлом или изменение клиента — ключ отзывается без возврата.</span><span lang="en"><b>Breaking the rules.</b> Sharing or reselling the key, cracking or modifying the client — the key is revoked with no refund.</span></li>
           </ul>
         </div>
@@ -584,7 +587,6 @@
       <a href="https://t.me/cntrlln" target="_blank" rel="noopener"><span lang="ru">Канал</span><span lang="en">Channel</span></a>
       <a href="https://t.me/controllinSell_bot" target="_blank" rel="noopener">@controllinSell_bot</a>
       <a href="https://t.me/anx1ous" target="_blank" rel="noopener">@anx1ous</a>
-      <a href="https://t.me/nigger1790" target="_blank" rel="noopener">@k4ties</a>
       <a href="mailto:anx1ousqc@gmail.com">anx1ousqc@gmail.com</a>
       <a href="https://telegra.ph/PUBLICHNAYA-OFERTA-08-12-15" target="_blank" rel="noopener"><span lang="ru">Пользовательское соглашение</span><span lang="en">User agreement</span></a>
       <a href="https://telegra.ph/POLITIKA-KONFIDENCIALNOSTI-08-12-99" target="_blank" rel="noopener"><span lang="ru">Политика конфиденциальности</span><span lang="en">Privacy policy</span></a>
