@@ -420,10 +420,6 @@
           other.setAttribute('aria-pressed', String(other === item));
         }
         renderDetail();
-        if (event.detail > 0 && window.matchMedia('(max-width: 680px)').matches) {
-          detail.querySelector('h3')?.focus({ preventScroll: true });
-          detail.scrollIntoView({ block: 'nearest' });
-        }
       });
       item.dataset.module = module.id;
       item.setAttribute('aria-label', module.name);
@@ -1244,6 +1240,12 @@
 
   root.hidden = false;
   render();
+  const openPreview = () => {
+    if (location.hash === '#menu-preview' && collapsed) toggleVisibility();
+  };
+  window.addEventListener('hashchange', openPreview);
+  document.querySelectorAll('a[href="#menu-preview"]').forEach(link => link.addEventListener('click', openPreview));
+  openPreview();
   if (activeOnScreen) onScreen();
   requestAnimationFrame(frame);
 })();

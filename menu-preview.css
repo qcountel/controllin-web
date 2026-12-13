@@ -564,19 +564,8 @@
   .mp-window { transform: none; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
   #menu-preview, a[href="#menu-preview"] { display: none; }
-}
-
-@media (max-width: 680px) {
-  .mp-bar { grid-template-columns: minmax(0, 1fr) auto; height: 40px; }
-  .mp-grip { display: none; }
-  .mp-window .mp-layout { display: block; min-height: 0; }
-  .mp-categories { overflow-x: auto; flex-direction: row; border-bottom: 1px solid var(--mp-line); padding: 4px; }
-  .mp-category { flex: none; width: auto; min-height: 31px; white-space: nowrap; }
-  .mp-list { height: 17rem; border-bottom: 1px solid var(--mp-line); }
-  .mp-detail { height: auto; min-height: 9rem; max-height: 24rem; border-left: 0; }
-  .mp-window[data-position] { margin-inline: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

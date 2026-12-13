@@ -44,9 +44,15 @@ html[data-lang="ru"] body [lang="en"], html[data-lang="en"] body [lang="ru"] { d
 .nav { display: flex; justify-content: center; gap: 4px; min-width: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
 .nav a { padding: 8px 9px; white-space: nowrap; border-radius: var(--r-control); }
 .nav a:hover { color: var(--text); }
-main:not(:has(> :is(#features, #inside):target)) > :is(#features, #inside) { display: none; }
-main:has(> :is(#features, #inside):target) > :not(#features, #inside) { display: none; }
-body:has(:is(#features, #inside):target) .nav a[href="#features"] { color: var(--accent-hi); background: var(--surface-2); }
+.nav a[aria-current="page"] { color: var(--accent-hi); background: var(--surface-2); }
+main > .section:not(#features, #inside, :target),
+main:not(:has(:is(#features, #inside, #music):target)) > :is(#features, #inside),
+main:has(.section:target, .section :target) > :is(.hero, .hero-meta),
+main:not(:has(.section:target, .section :target)) > .back-home { display: none; }
+.back-home { display: block; padding-top: 12px; }
+.back-home:hover { color: var(--accent-hi); }
+main > .section:not(#inside) { margin-top: 0; padding-top: 20px; border-top: 0; scroll-margin-top: 320px; }
+main#top { scroll-margin-top: 320px; }
 
 .lang { display: flex; align-items: center; gap: 2px; border: 1px solid var(--line-2); border-radius: var(--r-control); padding: 3px; font-size: 12px; color: var(--dim); }
 .lang button { color: var(--muted); min-height: 34px; padding-inline: 8px; border-radius: 6px; }

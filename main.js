@@ -13,6 +13,24 @@
   const y = document.getElementById('year');
   if (y) y.textContent = String(new Date().getFullYear());
 
+  const links = document.querySelectorAll('.nav a');
+  const phone = window.matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 500px)');
+  const updateNav = () => {
+    if (phone.matches && location.hash === '#menu-preview') {
+      location.replace('#top');
+      return;
+    }
+    const section = document.querySelector('main :target')?.closest('.section');
+    const id = section?.id === 'inside' ? 'features' : section?.id;
+    links.forEach((link) => {
+      if (id && link.hash === '#' + id) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('hashchange', updateNav);
+  phone.addEventListener('change', updateNav);
+  updateNav();
+
   const snowBtn = document.querySelector('[data-toggle-snow]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let storedSnow = null;
