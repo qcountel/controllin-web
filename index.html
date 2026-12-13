@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://controllin.ru/">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
   <link rel="stylesheet" href="menu-preview.css?v=5">
   <script>
     (function () {
@@ -26,7 +26,7 @@
   </script>
   <script src="main.js?v=2" defer></script>
   <script src="gamepad.js?v=15" defer></script>
-  <script src="menu-preview-data.js?v=4" defer></script>
+  <script src="menu-preview-data.js?v=5" defer></script>
   <script src="menu-preview.js?v=5" defer></script>
 </head>
 <body>
@@ -57,14 +57,14 @@
     <!-- ======================= HERO ======================= -->
     <section class="hero shell">
       <div class="hero-copy">
-        <p class="eyebrow">MINECRAFT BEDROCK / WINDOWS</p>
+        <p class="eyebrow">CONTROLLIN 2.7.4 · MINECRAFT BEDROCK / WINDOWS</p>
         <h1 class="hero-title">
           <span lang="ru">Bedrock<br><em>с геймпадом.</em></span>
           <span lang="en">Bedrock<br><em>with a gamepad.</em></span>
         </h1>
         <p class="hero-lead">
-          <span lang="ru">Управляй всем меню Controllin с геймпада. Показывай нажатия в Gamepad Viewer, записывай повторы на 26.x и 1.16 и настраивай интерфейс под себя.</span>
-          <span lang="en">Control the entire Controllin menu with a gamepad. Show your inputs in Gamepad Viewer, record replays on 26.x and 1.16 and customise your interface.</span>
+          <span lang="ru">Управляй меню с геймпада, ставь метки в мире и следи за прочностью брони. В версии 2.7.4 появились пять новых модулей и обновлённая косметика PRO.</span>
+          <span lang="en">Navigate the menu with a gamepad, mark locations and track armor durability. Version 2.7.4 adds five modules and updates PRO cosmetics.</span>
         </p>
 
         <div class="downloads">
@@ -134,7 +134,7 @@
           <div class="mp-brand"><b>Controllin</b><button type="button" class="mp-pro-pill" data-preview-pro>PRO · 267.67 ₽</button></div>
           <button type="button" class="mp-grip" aria-label="Move menu" title="Hold to drag"><i aria-hidden="true"></i></button>
           <div class="mp-bar-actions">
-            <span class="mp-version">v2.7.2 · Minecraft 1.21.114</span>
+            <span class="mp-version">v2.7.4 · Minecraft 1.21.114</span>
             <button type="button" class="mp-action mp-visibility" aria-expanded="false" aria-controls="preview-body">+</button>
           </div>
         </div>
@@ -166,7 +166,7 @@
     <!-- ======================= FEATURES ======================= -->
     <section class="section shell" id="features">
       <header class="section-head">
-        <p class="eyebrow"><span lang="ru">ФИШКИ</span><span lang="en">FEATURES</span></p>
+        <a class="eyebrow" href="#top">← <span lang="ru">На главную</span><span lang="en">Home</span></a>
         <h2><span lang="ru">Что умеет Controllin.</span><span lang="en">What Controllin does.</span></h2>
       </header>
 
@@ -202,8 +202,8 @@
           <div class="num">04</div>
           <h3>Replay <b class="tag">PRO</b></h3>
           <p>
-            <span lang="ru">Запись и просмотр реплеев: клиент пишет пакеты сессии, а потом проигрывает их в отдельном временном мире. Своя камера, перемотка и скорость 0.25×–4×. Доступен на 26.x и 1.16.</span>
-            <span lang="en">Record and watch replays: the client captures session packets and plays them back in a separate temporary world. Free camera, seeking and 0.25×–4× speed. Available on 26.x and 1.16.</span>
+            <span lang="ru">Запись и просмотр реплеев: клиент пишет пакеты сессии, а потом проигрывает их в отдельном временном мире. Своя камера, перемотка и скорость 0.25×–4×. Доступен на 1.1.5, 1.16 и 26.x.</span>
+            <span lang="en">Record and watch replays: the client captures session packets and plays them back in a separate temporary world. Free camera, seeking and 0.25×–4× speed. Available on 1.1.5, 1.16 and 26.x.</span>
           </p>
         </article>
         <article class="feature">
@@ -335,15 +335,20 @@
         <p class="eyebrow"><span lang="ru">МОДУЛИ</span><span lang="en">MODULES</span></p>
         <h2><span lang="ru">Все модули.</span><span lang="en">All modules.</span></h2>
         <p class="section-lead">
-          <span lang="ru">Большая часть клиента бесплатная. PRO открывает оверлеи и твики, отмеченные справа.</span>
-          <span lang="en">Most of the client is free. PRO unlocks the overlays and tweaks listed on the right.</span>
+          <span lang="ru">Новые и обновлённые модули 2.7.4 идут первыми. Доступность модулей зависит от версии игры.</span>
+          <span lang="en">New and updated modules in 2.7.4 are listed first. Module availability depends on your game version.</span>
         </p>
       </header>
 
       <div class="mod-cols">
         <div class="mod-col">
-          <div class="mod-col-head"><span lang="ru">БЕСПЛАТНО</span><span lang="en">FREE</span><b>38</b></div>
+          <div class="mod-col-head"><span lang="ru">БЕСПЛАТНО</span><span lang="en">FREE</span><b>43</b></div>
           <ul class="mods">
+            <li><b>Block Overlay</b><span lang="ru">контур и заливка выбранного блока с настройкой цвета</span><span lang="en">custom outline and fill for the selected block</span></li>
+            <li><b>Waypoints</b><span lang="ru">метки для каждого сервера и компас вверху экрана</span><span lang="en">per-server markers and a compass at the top of the screen</span></li>
+            <li><b>Combat Stats</b><span lang="ru">серии ударов, дистанция до цели и статистика боёв за сессию</span><span lang="en">hit combos, reach and combat stats for the current session</span></li>
+            <li><b>Armor HUD</b><span lang="ru">прочность надетой брони и предупреждение об износе</span><span lang="en">equipped armor durability and a low durability warning</span></li>
+            <li><b>Potion Timers</b><span lang="ru">активные эффекты и время до окончания каждого из них</span><span lang="en">active effects and their remaining duration</span></li>
             <li><b>AltTabFix</b><span lang="ru">игра продолжает работать в фоне при Alt+Tab без автопаузы</span><span lang="en">keeps the game running in the background when you Alt+Tab</span></li>
             <li><b>No Render</b><span lang="ru">скрывает большинство частиц и оставляет частицы критических ударов</span><span lang="en">hides most particles and keeps critical hit particles visible</span></li>
             <li><b>Menu</b><span lang="ru">тема, позиция, размер и вид меню, клавиша открытия</span><span lang="en">theme, position, size and look of the menu, menu key</span></li>
@@ -387,17 +392,18 @@
         <div class="mod-col pro-col">
           <div class="mod-col-head">PRO · 267.67 ₽ / <span lang="ru">мес</span><span lang="en">mo</span><b>25</b></div>
           <ul class="mods">
+            <li><b>Cosmetics</b><span lang="ru">12 питомцев и 5 характеров, 16 палитр, крылья и головные уборы. В 2.7.4 добавили щупальца, паучьи лапы, энергетическое ядро, костёр при бездействии, брызги краски и распад на пиксели. Другие игроки с обновлённым Controllin видят твой образ через Controllin Tag.</span><span lang="en">12 pets, 5 personalities, 16 palettes, wings and hats. Version 2.7.4 adds Tentacles, Spider Legs, Energy Core, AFK Campfire, Paint Trail and Pixel Dissolve. Players running the updated client can see your look through Controllin Tag.</span></li>
             <li><b>Gamepad Viewer</b><span lang="ru">нажатия геймпада на экране, скины и цвета</span><span lang="en">gamepad inputs on screen, skins and colours</span></li>
             <li><b>Fast Inventory</b><span lang="ru">инвентарь открывается мгновенно</span><span lang="en">the inventory opens instantly</span></li>
             <li><b>Back Sprint</b><span lang="ru">бег назад</span><span lang="en">sprint backward</span></li>
-            <li><b>Replay</b><span lang="ru">запись и просмотр реплеев, своя камера (26.x и 1.16)</span><span lang="en">record and watch replays, free camera (26.x and 1.16)</span></li>
+            <li><b>Replay</b><span lang="ru">запись и просмотр реплеев, своя камера (1.1.5, 1.16 и 26.x)</span><span lang="en">record and watch replays, free camera (1.1.5, 1.16 and 26.x)</span></li>
             <li><b>Crosshair</b><span lang="ru">свой прицел: форма, цвет, размер</span><span lang="en">custom crosshair: shape, colour, size</span></li>
             <li><b>CPS Counter</b><span lang="ru">клики в секунду: мышь и геймпад</span><span lang="en">clicks per second: mouse and gamepad</span></li>
             <li><b>Custom Fog</b><span lang="ru">свой цвет и плотность тумана</span><span lang="en">own fog colour and density</span></li>
             <li><b>Weather</b><span lang="ru">своя погода на экране: ясно, дождь, гроза</span><span lang="en">own weather on screen: clear, rain, thunder</span></li>
             <li><b>Motion Blur</b><span lang="ru">шлейф за движением картинки</span><span lang="en">smooth trail behind moving pictures</span></li>
             <li><b>Chunk Animator</b><span lang="ru">анимация чанков при входе в мир и по мере их загрузки: Rise, Pulse и Drop</span><span lang="en">animates chunks when you join a world and as they load: Rise, Pulse and Drop</span></li>
-            <li><b>Shaders</b><span lang="ru">Адаптация Complementary Shaders из Minecraft Java Edition. Можно выбрать пресет качества, измерение и время суток (1.16.100.4).</span><span lang="en">A port of Complementary Shaders from Minecraft Java Edition with quality presets, dimension selection and time-of-day controls (1.16.100.4).</span></li>
+            <li><b>Shaders</b><span lang="ru">Адаптация Complementary Shaders из Minecraft Java Edition. Можно выбрать пресет качества, измерение и время суток (1.1.5 / 1.16.100.4).</span><span lang="en">A port of Complementary Shaders from Minecraft Java Edition with quality presets, dimension selection and time-of-day controls (1.1.5 / 1.16.100.4).</span></li>
             <li><b>Teleport Sync</b><span lang="ru">Мгновенно отображает телепорты других игроков, убирает рывок назад и распознаёт резкие перемещения без метки телепорта</span><span lang="en">Shows other players’ teleports instantly, prevents snapback and detects sudden moves without a teleport flag</span></li>
             <li><b>Low HP Warning</b><span lang="ru">красная виньетка при низком здоровье</span><span lang="en">red vignette at low health</span></li>
             <li><b>No Overlay</b><span lang="ru">без тыквы и огня на экране</span><span lang="en">no pumpkin or fire overlay</span></li>
@@ -408,7 +414,6 @@
             <li><b>Pack Switcher</b><span lang="ru">смена личных ресурспаков прямо в игре (Настройки → Глобальные ресурсы)</span><span lang="en">switch personal resource packs in-game (Settings → Global Resources)</span></li>
             <li><b>Minimal GUI Scale</b><span lang="ru">минимальный размер интерфейса</span><span lang="en">the smallest GUI scale</span></li>
             <li><b>Self Nametag</b><span lang="ru">свой ник над головой от третьего лица</span><span lang="en">your own nametag in third person</span></li>
-            <li><b>Cosmetics</b><span lang="ru">крылья и эффекты, которые видят другие игроки с Controllin через Controllin Tag</span><span lang="en">wings and effects that other Controllin players can see through Controllin Tag</span></li>
             <li><b>Fullscreen Key</b><span lang="ru">полный экран по F11 или кнопке геймпада (1.16.100.4 и 1.1.5)</span><span lang="en">fullscreen on F11 or a gamepad button (1.16.100.4 and 1.1.5)</span></li>
             <li><b>FreeLook</b><span lang="ru">осмотр без поворота игрока, не поддерживается на 1.16.100.4</span><span lang="en">look around without turning the player (not on 1.16.100.4)</span></li>
             <li><b>Compact Chat</b><span lang="ru">склеивает повторяющиеся сообщения в одну строку со счётчиком (xN)</span><span lang="en">stacks repeated chat messages into one line with an (xN) counter</span></li>
@@ -426,7 +431,7 @@
       <div class="inside">
         <div><h3><span lang="ru">Своё меню</span><span lang="en">Own menu</span></h3><p><span lang="ru">Меню на egui поверх DirectX 11, на 1.21.114, 26.52, 26.60, 26.62 и 26.63 — через мост DirectX 11on12. Работает с мышью, клавиатурой и геймпадом, открывается по Insert / F12 или двойному START. Есть стиль оформления Pixel: пиксельный шрифт и квадратные элементы.</span><span lang="en">An egui menu on top of DirectX 11, on 1.21.114, 26.52, 26.60, 26.62 and 26.63 through a DirectX 11on12 bridge. Works with mouse, keyboard and gamepad, opens on Insert / F12 or double START. Includes the Pixel style: a pixel font and square widgets.</span></p></div>
         <div><h3><span lang="ru">Семь версий</span><span lang="en">Seven versions</span></h3><p><span lang="ru">Один клиент под 1.1.5, 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62 и 26.63: лаунчер сам скачивает сборку под твою версию игры, все четыре 26.x (26.52 / 26.60 / 26.62 / 26.63) в одной сборке, один DLL.</span><span lang="en">One client for 1.1.5, 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62 and 26.63: the launcher downloads the build for your game version, all four 26.x (26.52 / 26.60 / 26.62 / 26.63) in one build, one DLL.</span></p></div>
-        <div><h3>Replay</h3><p><span lang="ru">Запись сессии в файл, список записей и просмотр в отдельном временном мире — со своей камерой и скоростью. Доступен на 26.x и 1.16.</span><span lang="en">Session recording to a file, a recording picker and playback in a separate temporary world — with a free camera and speed control. Available on 26.x and 1.16.</span></p></div>
+        <div><h3>Replay</h3><p><span lang="ru">Запись сессии в файл, список записей и просмотр в отдельном временном мире — со своей камерой и скоростью. Доступен на 1.1.5, 1.16 и 26.x.</span><span lang="en">Session recording to a file, a recording picker and playback in a separate temporary world — with a free camera and speed control. Available on 1.1.5, 1.16 and 26.x.</span></p></div>
         <div><h3><span lang="ru">Конфиги</span><span lang="en">Configs</span></h3><p><span lang="ru">Включённые модули, бинды, цвета и ползунки сохраняются и подхватываются при следующем запуске. У каждой версии игры своя папка конфигов, экспорт и импорт — через обычное окно выбора файла.</span><span lang="en">Enabled modules, binds, colours and sliders are saved and loaded on the next start. Each game version has its own config folder, export and import go through a regular file dialog.</span></p></div>
         <div><h3><span lang="ru">Лаунчер</span><span lang="en">Launcher</span></h3><p><span lang="ru">Лаунчер Controllin сам запускает игру, скачивает свежую версию клиента из GitHub-релизов, выдаёт нужные права и подключает клиент.</span><span lang="en">The Controllin Launcher starts the game, downloads the latest client from GitHub releases, sets the needed permissions and loads the client.</span></p></div>
         <div><h3><span lang="ru">Оверлеи</span><span lang="en">Overlays</span></h3><p><span lang="ru">HUD-редактор: любой оверлей перетаскивается и масштабируется прямо в игре.</span><span lang="en">HUD editor: every overlay can be dragged and scaled right in game.</span></p></div>
@@ -480,7 +485,7 @@
           <p class="price-legal"><span lang="ru">Оплачивая, вы принимаете <a href="https://telegra.ph/PUBLICHNAYA-OFERTA-08-12-15" target="_blank" rel="noopener">пользовательское соглашение</a> и <a href="https://telegra.ph/POLITIKA-KONFIDENCIALNOSTI-08-12-99" target="_blank" rel="noopener">политику конфиденциальности</a>.</span><span lang="en">By paying you accept the <a href="https://telegra.ph/PUBLICHNAYA-OFERTA-08-12-15" target="_blank" rel="noopener">user agreement</a> and the <a href="https://telegra.ph/POLITIKA-KONFIDENCIALNOSTI-08-12-99" target="_blank" rel="noopener">privacy policy</a>.</span></p>
         </div>
         <ul class="pro-list">
-          <li><span lang="ru">Все PRO-модули: Gamepad Viewer, Fast Inventory, Back Sprint, Replay (26.x и 1.16), Crosshair, CPS Counter, Custom Fog, Weather, Motion Blur, Chunk Animator, Low HP, No Overlay, Hit Color, Quick Turn, Vibration, Music Player, Pack Switcher, Minimal GUI Scale, Self Nametag, FreeLook, Compact Chat, Fullscreen Key, Shaders (1.16.100.4), Teleport Sync и Cosmetics.</span><span lang="en">All PRO modules: Gamepad Viewer, Fast Inventory, Back Sprint, Replay (26.x and 1.16), Crosshair, CPS Counter, Custom Fog, Weather, Motion Blur, Chunk Animator, Low HP, No Overlay, Hit Color, Quick Turn, Vibration, Music Player, Pack Switcher, Minimal GUI Scale, Self Nametag, FreeLook, Compact Chat, Fullscreen Key, Shaders (1.16.100.4), Teleport Sync and Cosmetics.</span></li>
+          <li><span lang="ru">Все PRO-модули: Gamepad Viewer, Fast Inventory, Back Sprint, Replay (1.1.5, 1.16 и 26.x), Crosshair, CPS Counter, Custom Fog, Weather, Motion Blur, Chunk Animator, Low HP, No Overlay, Hit Color, Quick Turn, Vibration, Music Player, Pack Switcher, Minimal GUI Scale, Self Nametag, FreeLook, Compact Chat, Fullscreen Key, Shaders (1.1.5 / 1.16.100.4), Teleport Sync и Cosmetics.</span><span lang="en">All PRO modules: Gamepad Viewer, Fast Inventory, Back Sprint, Replay (1.1.5, 1.16 and 26.x), Crosshair, CPS Counter, Custom Fog, Weather, Motion Blur, Chunk Animator, Low HP, No Overlay, Hit Color, Quick Turn, Vibration, Music Player, Pack Switcher, Minimal GUI Scale, Self Nametag, FreeLook, Compact Chat, Fullscreen Key, Shaders (1.1.5 / 1.16.100.4), Teleport Sync and Cosmetics.</span></li>
           <li><span lang="ru">Бесплатные модули остаются бесплатными — PRO только добавляет.</span><span lang="en">Free modules stay free — PRO only adds on top.</span></li>
           <li><span lang="ru">Как купить: открой <a href="https://t.me/controllinSell_bot" target="_blank" rel="noopener">@controllinSell_bot</a> в Telegram — оплата и выдача ключа там же. Ключ привязан к одному ПК.</span><span lang="en">How to buy: open <a href="https://t.me/controllinSell_bot" target="_blank" rel="noopener">@controllinSell_bot</a> on Telegram — payment and the key are handled there. The key is bound to one PC.</span></li>
           <li><span lang="ru">Подписка на месяц, продление — в том же боте. Ключ проверяется онлайн, поэтому PRO работает только с интернетом.</span><span lang="en">A one-month subscription, renewed in the same bot. The key is checked online, so PRO needs an internet connection.</span></li>
@@ -501,7 +506,7 @@
         </details>
         <details>
           <summary><span lang="ru">Чем отличаются версии?</span><span lang="en">How do the versions differ?</span></summary>
-          <p><span lang="ru">Клиент один и тот же, лаунчер сам берёт сборку под твою игру. Replay доступен на 26.x и 1.16, а Fullscreen Key — на 1.16.100.4 и 1.1.5.</span><span lang="en">It's the same client, the launcher picks the build for your game. Replay is available on 26.x and 1.16, and Fullscreen Key is available on 1.16.100.4 and 1.1.5.</span></p>
+          <p><span lang="ru">Клиент один и тот же, лаунчер сам берёт сборку под твою игру. Replay доступен на 1.1.5, 1.16 и 26.x, а Fullscreen Key — на 1.16.100.4 и 1.1.5.</span><span lang="en">It's the same client, the launcher picks the build for your game. Replay is available on 1.1.5, 1.16 and 26.x, and Fullscreen Key is available on 1.16.100.4 and 1.1.5.</span></p>
         </details>
         <details>
           <summary><span lang="ru">Нужен ли геймпад?</span><span lang="en">Do I need a gamepad?</span></summary>

@@ -57,13 +57,19 @@ window.ControllinMenuPreview = (() => {
     ['java_debug', 'Java Debug Menu', 'HUD'],
     ['tab_list', 'Tab List', 'HUD'],
     ['controllin_tag', 'Controllin Tag', 'HUD'],
+    ['block_overlay', 'Block Overlay', 'Visual'],
+    ['waypoints', 'Waypoints', 'HUD'],
+    ['combat_stats', 'Combat Stats', 'HUD'],
+    ['armor_hud', 'Armor HUD', 'HUD'],
+    ['potion_hud', 'Potion Timers', 'HUD'],
     ['cosmetics', 'Cosmetics', 'Visual', 'pro'],
     ['music_player', 'Music Player', 'Other', 'pro'],
     ['replay', 'Replay', 'Other', 'pro'],
   ];
 
   const featured = [
-    'gamepad_viewer', 'crosshair', 'fps_counter', 'motion_blur', 'hide_recipes',
+    'gamepad_viewer', 'cosmetics', 'block_overlay', 'waypoints', 'combat_stats', 'armor_hud', 'potion_hud',
+    'crosshair', 'fps_counter', 'motion_blur', 'hide_recipes',
     'hitbox', 'fullbright', 'music_player', 'zoom', 'cps_counter',
   ];
 
@@ -123,7 +129,12 @@ window.ControllinMenuPreview = (() => {
     java_debug: ['Java-style F3 screen: position, chunk, facing, fps, memory, cpu, gpu', 100],
     tab_list: ['Java-style player list: hold Tab to see who is on the server', 102],
     controllin_tag: ['Marks other Controllin players in the Tab list', 104],
-    cosmetics: ['Wear wings and effects. Other Controllin players can see them through Controllin Tag.', null],
+    block_overlay: ['custom outline and fill for the selected block', null],
+    waypoints: ['per-server markers and a compass at the top of the screen', null],
+    combat_stats: ['hit combos, reach and combat stats for the current session', null],
+    armor_hud: ['equipped armor durability and a low durability warning', null],
+    potion_hud: ['active effects and their remaining duration', null],
+    cosmetics: ['Choose a pet, personality, accessories and effects. Other Controllin players can see them through Controllin Tag.', null],
     music_player: ['plays your music in the game, the gamepad rumbles to the bass', 86],
     replay: ['Record worlds and servers, then browse and play your recordings', null],
   };
@@ -363,9 +374,18 @@ window.ControllinMenuPreview = (() => {
       check('hide', 'Скрывать свою метку (PRO)|Hide own tag (PRO)'), color('color', 'Цвет метки|Tag colour', '#c2457a'),
       range('size', 'Размер, %|Size, %', 75, 135, 1, 100)],
     cosmetics: [
-      select('wings', 'Крылья|Wings', ['Выкл.|Off', 'Перья|Feather', 'Летучая мышь|Bat']),
-      select('effect', 'Эффект|Effect', ['Выкл.|Off', 'Нимб|Halo', 'Искры|Sparks']),
-      select('palette', 'Палитра|Palette', ['Rose', 'Frost', 'Ember', 'Mint']),
+      select('wings', 'Крылья|Wings', ['Выкл.|Off', 'Перья|Feather', 'Летучая мышь|Bat', 'Dragon', 'Crystal', 'Butterfly']),
+      select('hat', 'Головной убор|Hat', ['Выкл.|Off', 'Crown', 'Horns', 'Cat Ears', 'Witch Hat', 'Samurai']),
+      select('pet', 'Питомец|Pet', ['Выкл.|Off', 'Parrot', 'Mini Dragon', 'Mini Bee', 'Mini UFO', 'Jellyfish', 'Baby Turtle', 'Cloud', 'Mini Golem', 'Bat Pet', 'Floating Eye', 'Penguin', 'Mini Train']),
+      select('personality', 'Характер|Personality', ['Обычный|Default', 'Любопытный|Curious', 'Ленивый|Lazy', 'Игривый|Playful', 'Застенчивый|Shy', 'Защитник|Protective']),
+      select('effect', 'Эффект|Effect', ['Выкл.|Off', 'Нимб|Halo', 'Искры|Sparks', 'Orbit Rings', 'Rune Aura', 'AFK Campfire', 'Paint Trail', 'Pixel Dissolve']),
+      select('palette', 'Палитра|Palette', ['Rose', 'Frost', 'Ember', 'Mint', 'Ruby', 'Gold', 'Amethyst', 'Ocean', 'Lime', 'Forest', 'Sapphire', 'Sunset', 'Candy', 'Sandstone', 'Pearl', 'Obsidian']),
+      check('aquarium', 'Рюкзак-аквариум|Aquarium Backpack'),
+      check('scarf', 'Шарф|Wind Scarf'),
+      check('ice', 'Ледяные следы|Ice Footsteps'),
+      check('tentacles', 'Щупальца|Tentacles'),
+      check('core', 'Энергетическое ядро|Energy Core'),
+      check('legs', 'Паучьи лапы|Spider Legs'),
     ],
     perf_engine: [
       check('hudCache', 'Оптимизация HUD|HUD Optimization', true),
