@@ -574,3 +574,181 @@
 
 .mp-window[data-style="pixel"] .mp-switch,
 .mp-window[data-style="pixel"] .mp-switch::before { transition: none; }
+
+.mp-cos {
+  display: grid;
+  gap: 8px;
+  --cos-accent: #ed5c8f;
+  --cos-deep: #91365c;
+}
+.mp-cos-stage {
+  position: relative;
+  height: 196px;
+  border-radius: 11px;
+  background: rgba(13, 13, 20, .92);
+  border: 1px solid color-mix(in srgb, var(--cos-accent) 42%, transparent);
+  overflow: hidden;
+}
+.mp-cos-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.mp-cos-canvas:active { cursor: grabbing; }
+.mp-cos-controls {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: flex;
+  gap: 4px;
+}
+.mp-cos-pill {
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(20, 20, 30, .78);
+  color: #ddd;
+  font: 500 10.5px/1.4 inherit;
+  cursor: pointer;
+}
+.mp-cos-pill:hover { background: rgba(255, 255, 255, .14); }
+.mp-cos-pill.is-on {
+  background: var(--cos-accent);
+  border-color: var(--cos-accent);
+  color: #121218;
+  font-weight: 600;
+}
+.mp-cos-hint {
+  position: absolute;
+  left: 9px;
+  bottom: 6px;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, .45);
+  pointer-events: none;
+}
+.mp-cos-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  padding: 2px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .09);
+}
+.mp-cos-tab {
+  padding: 4px 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #b8b8c2;
+  font: 500 11.5px/1.2 inherit;
+  cursor: pointer;
+}
+.mp-cos-tab:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+.mp-cos-tab.is-on {
+  background: var(--cos-accent);
+  color: #121218;
+  font-weight: 600;
+}
+.mp-cos-body { display: grid; gap: 6px; }
+.mp-cos-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  margin-top: 2px;
+}
+.mp-cos-head b { color: #e2e2ea; font-weight: 600; }
+.mp-cos-head span { color: #9a9aa6; font-size: 11px; }
+.mp-cos-palettes {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+}
+.mp-cos-swatch {
+  height: 19px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  cursor: pointer;
+  padding: 0;
+}
+.mp-cos-swatch.is-on {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+.mp-cos-stepper {
+  display: grid;
+  grid-template-columns: 26px 1fr 26px;
+  gap: 5px;
+}
+.mp-cos-step {
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  background: rgba(255, 255, 255, .07);
+  color: #fff;
+  cursor: pointer;
+}
+.mp-cos-step:hover { background: rgba(255, 255, 255, .14); }
+.mp-cos-select { width: 100%; }
+.mp-cos-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.mp-cos-chips.is-dim, .mp-cos-grid.is-dim { opacity: .45; pointer-events: none; }
+.mp-cos-chip {
+  padding: 3px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, .11);
+  background: rgba(255, 255, 255, .06);
+  color: #d8d8e2;
+  font: 500 11px/1.3 inherit;
+  cursor: pointer;
+}
+.mp-cos-chip:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.mp-cos-chip.is-on {
+  background: var(--cos-accent);
+  border-color: var(--cos-accent);
+  color: #121218;
+  font-weight: 600;
+}
+.mp-cos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.mp-cos-card {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  background: rgba(255, 255, 255, .045);
+  color: #cfd0da;
+  font: 500 11px/1.25 inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mp-cos-card:hover { background: rgba(255, 255, 255, .09); }
+.mp-cos-card.is-on {
+  background: color-mix(in srgb, var(--cos-accent) 20%, transparent);
+  border-color: color-mix(in srgb, var(--cos-accent) 75%, transparent);
+  color: #fff;
+}
+.mp-cos-card:disabled { opacity: .45; cursor: default; }
+.mp-cos-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.4px solid #888;
+}
+.mp-cos-card.is-on .mp-cos-dot {
+  background: var(--cos-accent);
+  border-color: var(--cos-accent);
+}

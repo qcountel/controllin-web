@@ -642,6 +642,10 @@
       stateRow.append(make('span', '', get('menu_settings', 'style') === 2 ? 'Enabled' : 'State'), moduleSwitch(module, true));
       detail.append(stateRow);
     }
+    if (module.id === 'cosmetics') {
+      detail.append(cosmeticsPanel(module));
+      return;
+    }
     const fields = make('div', 'mp-fields');
     const skinColors = make('details', 'mp-setting-group');
     skinColors.append(make('summary', '', tr('Цвета скина|Skin colours')));
@@ -673,6 +677,369 @@
     detail.append(fields);
     updateSkinFields();
     refreshSample();
+  }
+
+  const cosPalettes = [
+    ['Rose', '#ed5c8f', '#91365c'], ['Frost', '#57c4ff', '#2e69bd'], ['Ember', '#ff8514', '#b8330d'],
+    ['Mint', '#4ae39e', '#177d57'], ['Ruby', '#ee3043', '#a41630'], ['Gold', '#ffc330', '#b9700c'],
+    ['Amethyst', '#b66bfa', '#7536bb'], ['Ocean', '#09d6e4', '#007fa7'], ['Lime', '#abec32', '#609619'],
+    ['Forest', '#44ae4c', '#236c37'], ['Sapphire', '#486cff', '#273bbe'], ['Sunset', '#ff784b', '#c8395b'],
+    ['Candy', '#ff91e0', '#c452bd'], ['Sandstone', '#daa875', '#a36740'], ['Pearl', '#d6ddec', '#99a3bc'],
+    ['Obsidian', '#514966', '#2c283e'],
+  ];
+  const cosCapes = ['Off', 'Gamepad', 'Crystal', 'OF Classic', 'Ghoul', 'Pink Sky', 'Frieren', 'Cross', 'White'];
+  const cosWings = ['Off', 'Feather', 'Bat', 'Dragon', 'Crystal', 'Butterfly'];
+  const cosHats = ['Off', 'Crown', 'Horns', 'Cat Ears', 'Witch Hat', 'Samurai'];
+  const cosEffects = ['Off', 'Halo', 'Sparks', 'Orbit Rings', 'Rune Aura', 'AFK Campfire', 'Paint Trail', 'Pixel Dissolve'];
+  const cosTrails = ['Off', 'Ribbon', 'Helix', 'Sparks', 'Comet'];
+  const cosPets = ['Off', 'Parrot', 'Mini Dragon', 'Mini Bee', 'Mini UFO', 'Jellyfish', 'Baby Turtle', 'Cloud', 'Mini Golem', 'Bat Pet', 'Floating Eye', 'Penguin', 'Mini Train'];
+  const cosPersonalities = ['Default', 'Curious', 'Lazy', 'Playful', 'Shy', 'Protective'];
+  const cosAccessories = [
+    ['katana', 'Катана|Katana'], ['aquarium', 'Аквариум|Aquarium'], ['scarf', 'Шарф|Wind Scarf'],
+    ['ice', 'Лёд|Ice Footsteps'], ['tentacles', 'Щупальца|Tentacles'], ['core', 'Ядро|Energy Core'], ['legs', 'Лапы|Spider Legs'],
+  ];
+  const cosHideFilters = [
+    ['hideCapes', 'Плащи|Capes'], ['hideWings', 'Крылья|Wings'], ['hideHats', 'Шляпы|Hats'],
+    ['hidePets', 'Питомцы|Pets'], ['hideEffects', 'Эффекты|Effects'], ['hideAcc', 'Аксессуары|Accessories'], ['hideTrails', 'Трейлы|Trails'],
+  ];
+  const cosState = { tab: 0, yaw: 0.36, pitch: 0.08, spin: false, raf: 0 };
+
+  function cosmeticsPanel(module) {
+    const wrap = make('div', 'mp-cos');
+    const val = (k, def = 0) => (state.values.cosmetics && state.values.cosmetics[k] !== undefined ? state.values.cosmetics[k] : def);
+    const setVal = (k, v) => {
+      state.values.cosmetics ||= {};
+      state.values.cosmetics[k] = v;
+      save();
+    };
+    const palIdx = Math.min(cosPalettes.length - 1, Math.max(0, Number(val('palette', 0)) || 0));
+    const [, accent, deep] = cosPalettes[palIdx];
+    wrap.style.setProperty('--cos-accent', accent);
+    wrap.style.setProperty('--cos-deep', deep);
+
+    const stage = make('div', 'mp-cos-stage');
+    const canvas = make('canvas', 'mp-cos-canvas');
+    canvas.width = 480;
+    canvas.height = 360;
+    stage.append(canvas);
+
+    const ctrls = make('div', 'mp-cos-controls');
+    const mkCtrl = (label, active, fn) => {
+      const b = button(label, 'mp-cos-pill' + (active ? ' is-on' : ''), fn);
+      return b;
+    };
+    ctrls.append(
+      mkCtrl('Front', false, () => { cosState.spin = false; cosState.yaw = 0.36; cosState.pitch = 0.08; }),
+      mkCtrl('Back', false, () => { cosState.spin = false; cosState.yaw = Math.PI + 0.36; cosState.pitch = 0.08; }),
+      mkCtrl('Spin', cosState.spin, () => { cosState.spin = !cosState.spin; renderDetail(); }),
+    );
+    stage.append(ctrls);
+    stage.append(make('span', 'mp-cos-hint', tr('Тяни для вращения|Drag to rotate')));
+
+    let dragging = false, lastX = 0, lastY = 0;
+    canvas.addEventListener('pointerdown', e => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      cosState.yaw += (e.clientX - lastX) * 0.015;
+      cosState.pitch = Math.max(-0.45, Math.min(0.45, cosState.pitch + (e.clientY - lastY) * 0.008));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    const endDrag = () => { dragging = false; };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+
+    const ctx2d = canvas.getContext('2d');
+    const startTs = performance.now();
+    let prevTs = startTs;
+    const draw3d = (now) => {
+      if (!canvas.isConnected) return;
+      const dt = Math.min(0.1, (now - prevTs) / 1000);
+      prevTs = now;
+      const t = (now - startTs) / 1000;
+      if (cosState.spin && !dragging) cosState.yaw += dt * 0.85;
+
+      const curPal = Math.min(cosPalettes.length - 1, Math.max(0, Number(val('palette', 0)) || 0));
+      const [, accHex, deepHex] = cosPalettes[curPal];
+      const w = canvas.width, h = canvas.height;
+      ctx2d.clearRect(0, 0, w, h);
+
+      const grad = ctx2d.createRadialGradient(w * 0.5, h * 0.46, 12, w * 0.5, h * 0.46, h * 0.44);
+      grad.addColorStop(0, accHex + '36');
+      grad.addColorStop(1, accHex + '00');
+      ctx2d.fillStyle = grad;
+      ctx2d.fillRect(0, 0, w, h);
+
+      ctx2d.save();
+      ctx2d.beginPath();
+      ctx2d.ellipse(w * 0.5, h * 0.88, 74, 14, 0, 0, Math.PI * 2);
+      ctx2d.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx2d.fill();
+      ctx2d.strokeStyle = accHex + '66';
+      ctx2d.lineWidth = 1.5;
+      ctx2d.stroke();
+      ctx2d.restore();
+
+      const yaw = cosState.yaw - 0.36;
+      const pitch = cosState.pitch + 0.06;
+      const sy = Math.sin(yaw), cy = Math.cos(yaw);
+      const sp = Math.sin(pitch), cp = Math.cos(pitch);
+      const scale = 8.4;
+      const cx = w * 0.5, cy0 = h * 0.50 + Math.sin(t * 1.8) * 3.0;
+      const proj = ([x, y, z]) => {
+        const rx = x * cy + z * sy;
+        const rz = z * cy - x * sy;
+        const ry = (y - 16) * cp + rz * sp;
+        const depth = rz * cp - (y - 16) * sp;
+        return [cx + rx * scale, cy0 + ry * scale, depth];
+      };
+      const faces = [];
+      const addBox = (center, size, col, shade = 1) => {
+        const [x0, y0, z0] = center;
+        const [hx, hy, hz] = size.map(s => s * 0.5);
+        const pts = [];
+        for (let i = 0; i < 8; i++) {
+          pts.push(proj([
+            x0 + (i & 1 ? hx : -hx),
+            y0 + (i & 2 ? hy : -hy),
+            z0 + (i & 4 ? hz : -hz),
+          ]));
+        }
+        const quads = [
+          [[4, 5, 7, 6], 1.0], [[1, 0, 2, 3], 0.88],
+          [[0, 4, 6, 2], 0.78], [[5, 1, 3, 7], 0.84],
+          [[0, 1, 5, 4], 1.06], [[6, 7, 3, 2], 0.68],
+        ];
+        for (const [idx, k] of quads) {
+          const p = idx.map(i => pts[i]);
+          const ax = p[1][0] - p[0][0], ay = p[1][1] - p[0][1];
+          const bx = p[3][0] - p[0][0], by = p[3][1] - p[0][1];
+          if (ax * by - ay * bx <= 0) continue;
+          const depth = (p[0][2] + p[1][2] + p[2][2] + p[3][2]) * 0.25;
+          faces.push({ depth, p, col, k: k * shade });
+        }
+      };
+
+      addBox([0, 4, 0], [8, 8, 8], '#c99776');
+      addBox([0, 1.1, 0], [8.3, 2.4, 8.3], '#3d281c');
+      addBox([-2, 4.2, 4.1], [1.6, 1.0, 0.2], '#ffffff');
+      addBox([-1.6, 4.2, 4.15], [0.8, 1.0, 0.2], '#4b3f8c');
+      addBox([2, 4.2, 4.1], [1.6, 1.0, 0.2], '#ffffff');
+      addBox([1.6, 4.2, 4.15], [0.8, 1.0, 0.2], '#4b3f8c');
+      addBox([0, 14, 0], [8, 12, 4], '#2c9eb2');
+      addBox([-6, 14, 0], [4, 12, 4], '#c99776');
+      addBox([-6, 10.5, 0], [4.15, 5, 4.15], '#2c9eb2');
+      addBox([6, 14, 0], [4, 12, 4], '#c99776');
+      addBox([6, 10.5, 0], [4.15, 5, 4.15], '#2c9eb2');
+      addBox([-2, 26, 0], [4, 12, 4], '#383e86');
+      addBox([2, 26, 0], [4, 12, 4], '#383e86');
+      addBox([-2, 30.8, 0], [4.1, 2.5, 4.1], '#4d4d54');
+      addBox([2, 30.8, 0], [4.1, 2.5, 4.1], '#4d4d54');
+
+      if (Number(val('cape', 1)) > 0) {
+        const sway = Math.sin(t * 2.2) * 0.8;
+        addBox([0, 16, -3.1 - sway * 0.3], [9.4, 15, 0.8], deepHex);
+        addBox([0, 15.5, -3.55 - sway * 0.3], [6.2, 4.4, 0.3], accHex);
+      }
+      if (Number(val('wings', 0)) > 0) {
+        const flap = Math.sin(t * 4.2) * 2.4;
+        addBox([-9.5, 13 - flap * 0.5, -3.6 - flap * 0.4], [10, 7, 0.9], accHex);
+        addBox([9.5, 13 - flap * 0.5, -3.6 - flap * 0.4], [10, 7, 0.9], accHex);
+        addBox([-12.5, 11.5 - flap * 0.7, -4.2 - flap * 0.5], [5.5, 4.5, 0.8], deepHex);
+        addBox([12.5, 11.5 - flap * 0.7, -4.2 - flap * 0.5], [5.5, 4.5, 0.8], deepHex);
+      }
+      const hat = Number(val('hat', 0));
+      if (hat === 1) {
+        addBox([0, -0.5, 0], [9.2, 1.8, 9.2], accHex);
+        addBox([-3.2, -2.0, 4.1], [1.6, 1.8, 1.0], accHex);
+        addBox([0, -2.2, 4.1], [1.8, 2.2, 1.0], '#fff2b2');
+        addBox([3.2, -2.0, 4.1], [1.6, 1.8, 1.0], accHex);
+      } else if (hat === 2) {
+        addBox([-4.8, -0.5, 0], [2.4, 3.6, 2.4], accHex);
+        addBox([4.8, -0.5, 0], [2.4, 3.6, 2.4], accHex);
+      } else if (hat === 3) {
+        addBox([-3.0, -1.2, 0.5], [2.6, 2.8, 1.6], accHex);
+        addBox([3.0, -1.2, 0.5], [2.6, 2.8, 1.6], accHex);
+      } else if (hat === 4) {
+        addBox([0, -0.2, 0], [13.5, 1.0, 13.5], deepHex);
+        addBox([0, -2.5, 0], [8.0, 4.0, 8.0], deepHex);
+        addBox([0, -5.2, -0.8], [4.5, 3.0, 4.5], accHex);
+      } else if (hat === 5) {
+        addBox([0, -0.4, 0], [16.0, 1.2, 16.0], deepHex);
+        addBox([0, -1.8, 0], [10.0, 1.6, 10.0], accHex);
+      }
+      if (Number(val('pet', 0)) > 0) {
+        const bob = Math.sin(t * 3.1) * 1.4;
+        addBox([11.5, 7 + bob, 2.2], [4.2, 3.6, 4.8], accHex);
+        addBox([11.5, 5.2 + bob, 4.0], [2.4, 1.4, 1.8], '#ffffff');
+      }
+      if (Number(val('effect', 0)) > 0) {
+        for (let i = 0; i < 8; i++) {
+          const a = t * 1.8 + (i * Math.PI * 2) / 8;
+          addBox([Math.cos(a) * 11, 14 + Math.sin(a * 2) * 4, Math.sin(a) * 11], [1.2, 1.2, 1.2], accHex);
+        }
+      }
+      if (val('katana', false)) {
+        for (let i = -3; i <= 3; i++) {
+          addBox([i * 1.6, 14 + i * 2.1, -2.8], [1.2, 2.2, 0.8], i < -1 ? deepHex : '#e6ebf5');
+        }
+      }
+      if (val('aquarium', false)) {
+        addBox([0, 13.5, -4.0], [7.2, 8.5, 3.6], '#4ec7f5');
+      }
+      if (val('core', false)) {
+        addBox([0, 13.5, 2.2], [3.2, 3.2, 0.8], accHex);
+      }
+
+      faces.sort((a, b) => a.depth - b.depth);
+      const shadeHex = (hex, k) => {
+        const n = parseInt(hex.slice(1), 16);
+        const r = Math.min(255, Math.round(((n >> 16) & 255) * k));
+        const g = Math.min(255, Math.round(((n >> 8) & 255) * k));
+        const b = Math.min(255, Math.round((n & 255) * k));
+        return `rgb(${r},${g},${b})`;
+      };
+      for (const f of faces) {
+        ctx2d.beginPath();
+        ctx2d.moveTo(f.p[0][0], f.p[0][1]);
+        ctx2d.lineTo(f.p[1][0], f.p[1][1]);
+        ctx2d.lineTo(f.p[2][0], f.p[2][1]);
+        ctx2d.lineTo(f.p[3][0], f.p[3][1]);
+        ctx2d.closePath();
+        ctx2d.fillStyle = shadeHex(f.col, f.k);
+        ctx2d.fill();
+      }
+      cosState.raf = requestAnimationFrame(draw3d);
+    };
+    cancelAnimationFrame(cosState.raf);
+    cosState.raf = requestAnimationFrame(draw3d);
+    wrap.append(stage);
+
+    const tabs = make('div', 'mp-cos-tabs');
+    ['Outfit', 'Pets', 'Extras', 'Filter'].forEach((label, idx) => {
+      tabs.append(button(label, 'mp-cos-tab' + (cosState.tab === idx ? ' is-on' : ''), () => {
+        cosState.tab = idx;
+        renderDetail();
+      }));
+    });
+    wrap.append(tabs);
+
+    const body = make('div', 'mp-cos-body');
+    const secHead = (title, badge) => {
+      const h = make('div', 'mp-cos-head');
+      h.append(make('b', '', title));
+      if (badge) h.append(make('span', '', badge));
+      return h;
+    };
+    const addChips = (title, key, list, def = 0, disabled = false) => {
+      const cur = Number(val(key, def)) || 0;
+      body.append(secHead(title, list[cur] || list[0]));
+      const row = make('div', 'mp-cos-chips' + (disabled ? ' is-dim' : ''));
+      list.forEach((name, idx) => {
+        const b = button(name, 'mp-cos-chip' + (cur === idx ? ' is-on' : ''), () => {
+          if (disabled) return;
+          setVal(key, idx);
+          renderDetail();
+        });
+        b.disabled = disabled;
+        row.append(b);
+      });
+      body.append(row);
+    };
+    const addToggleCard = (parent, label, active, disabled, onClick) => {
+      const b = button('', 'mp-cos-card' + (active ? ' is-on' : ''), () => { if (!disabled) onClick(); });
+      b.disabled = disabled;
+      b.append(make('i', 'mp-cos-dot'), make('span', '', label));
+      parent.append(b);
+    };
+
+    if (cosState.tab === 0) {
+      body.append(secHead(tr('Цвет|Color'), cosPalettes[palIdx][0]));
+      const palGrid = make('div', 'mp-cos-palettes');
+      cosPalettes.forEach(([name, c1, c2], idx) => {
+        const sw = button('', 'mp-cos-swatch' + (palIdx === idx ? ' is-on' : ''), () => {
+          setVal('palette', idx);
+          renderDetail();
+        });
+        sw.title = name;
+        sw.style.background = `linear-gradient(180deg, ${c1} 0 68%, ${c2} 68% 100%)`;
+        palGrid.append(sw);
+      });
+      body.append(palGrid);
+
+      const capeIdx = Number(val('cape', 1)) || 0;
+      body.append(secHead(tr('Плащ|Cape'), cosCapes[capeIdx]));
+      const capeRow = make('div', 'mp-cos-stepper');
+      capeRow.append(button('<', 'mp-cos-step', () => {
+        setVal('cape', (capeIdx + cosCapes.length - 1) % cosCapes.length);
+        renderDetail();
+      }));
+      const sel = make('select', 'mp-select mp-cos-select');
+      cosCapes.forEach((n, i) => {
+        const o = make('option', '', n);
+        o.value = String(i);
+        o.selected = i === capeIdx;
+        sel.append(o);
+      });
+      sel.addEventListener('change', () => { setVal('cape', Number(sel.value)); renderDetail(); });
+      capeRow.append(sel);
+      capeRow.append(button('>', 'mp-cos-step', () => {
+        setVal('cape', (capeIdx + 1) % cosCapes.length);
+        renderDetail();
+      }));
+      body.append(capeRow);
+
+      addChips(tr('Крылья|Wings'), 'wings', cosWings);
+      addChips(tr('Шляпа|Hat'), 'hat', cosHats);
+      addChips(tr('Эффект|Effect'), 'effect', cosEffects);
+      addChips('Projectile Trail', 'trail', cosTrails);
+    } else if (cosState.tab === 1) {
+      const petIdx = Number(val('pet', 0)) || 0;
+      addChips(tr('Питомец|Companion'), 'pet', cosPets);
+      addChips(tr('Характер|Personality'), 'personality', cosPersonalities, 0, petIdx === 0);
+      const pi = Boolean(val('petInteract', true));
+      addToggleCard(body, tr('Взаимодействие питомцев с игроками|Pet interactions with nearby players'), pi, false, () => {
+        setVal('petInteract', !pi);
+        renderDetail();
+      });
+    } else if (cosState.tab === 2) {
+      const activeCount = cosAccessories.filter(([k]) => Boolean(val(k, false))).length;
+      body.append(secHead(tr('Аксессуары|Accessories'), `${activeCount}/${cosAccessories.length}`));
+      const grid = make('div', 'mp-cos-grid');
+      for (const [key, label] of cosAccessories) {
+        const on = Boolean(val(key, false));
+        addToggleCard(grid, tr(label), on, false, () => { setVal(key, !on); renderDetail(); });
+      }
+      body.append(grid);
+    } else {
+      const hideAll = Boolean(val('hideAll', false));
+      const hideOthers = Boolean(val('hideOthers', false));
+      body.append(secHead(tr('Видимость|Global visibility')));
+      addToggleCard(body, tr('Скрыть всю косметику (свою и чужую)|Hide all cosmetics (own & others)'), hideAll, false, () => {
+        setVal('hideAll', !hideAll);
+        renderDetail();
+      });
+      addToggleCard(body, tr('Скрыть чужую косметику|Hide other players\' cosmetics'), hideOthers, hideAll, () => {
+        setVal('hideOthers', !hideOthers);
+        renderDetail();
+      });
+      const hiddenCount = cosHideFilters.filter(([k]) => Boolean(val(k, false))).length;
+      body.append(secHead(tr('Скрыть отдельно|Hide specific'), `${hiddenCount} hidden`));
+      const grid = make('div', 'mp-cos-grid' + (hideAll ? ' is-dim' : ''));
+      for (const [key, label] of cosHideFilters) {
+        const on = Boolean(val(key, false));
+        addToggleCard(grid, tr(label), on, hideAll, () => { setVal(key, !on); renderDetail(); });
+      }
+      body.append(grid);
+    }
+
+    wrap.append(body);
+    return wrap;
   }
 
   function updateSkinFields() {
