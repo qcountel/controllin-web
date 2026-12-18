@@ -14,12 +14,36 @@
   if (y) y.textContent = String(new Date().getFullYear());
 
   const links = document.querySelectorAll('.nav a');
-  const phone = window.matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 500px)');
-  const updateNav = () => {
-    if (phone.matches && location.hash === '#menu-preview') {
-      location.replace('#top');
+  const phone = window.matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 550px), (pointer: coarse) and (max-width: 960px)');
+  const preview = document.getElementById('menu-preview');
+  const menuLink = document.querySelector('.nav a[href="#menu-preview"]');
+  const nav = menuLink.parentNode;
+  const hero = preview.parentNode;
+  let loaded = false;
+  function syncPreview() {
+    if (phone.matches) {
+      preview.classList.remove('expanded');
+      preview.remove();
+      menuLink.remove();
+      if (location.hash === '#menu-preview') history.replaceState(null, '', '#top');
       return;
     }
+    if (!preview.isConnected) {
+      hero.append(preview);
+      nav.prepend(menuLink);
+    }
+    if (loaded) return;
+    loaded = true;
+    for (const src of ['menu-preview-data.js?v=6', 'menu-preview.js?v=8']) {
+      const script = document.createElement('script');
+      script.async = false;
+      script.src = src;
+      document.head.append(script);
+    }
+  }
+  const updateNav = () => {
+    syncPreview();
+
     const section = document.querySelector('main :target')?.closest('.section');
     const id = section?.id === 'inside' ? 'features' : section?.id;
     links.forEach((link) => {
@@ -35,7 +59,7 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let storedSnow = null;
   try { storedSnow = localStorage.getItem('controllin.snow'); } catch (e) {}
-  let snowOn = storedSnow ? storedSnow === 'on' : !reduceMotion;
+  let snowOn = storedSnow ? storedSnow === 'on' : false;
 
   const canvas = document.createElement('canvas');
   canvas.className = 'snow-canvas';
@@ -123,4 +147,27 @@
     if (!document.hidden && snowOn && !raf) { last = 0; raf = requestAnimationFrame(tick); }
   });
   syncSnow();
+})();
+
+(() => {
+  const filters = [...document.querySelectorAll('.feature-filter button')];
+  const choose = active => {
+    for (const filter of filters) {
+      filter.setAttribute('aria-pressed', String(active === filter));
+      document.getElementById(filter.getAttribute('aria-controls')).hidden = active !== filter;
+    }
+  };
+  for (const filter of filters) filter.addEventListener('click', () => {
+    if (location.hash === '#music') history.replaceState(null, '', '#features');
+    choose(filter);
+  });
+  function syncFeatures() {
+    if (location.hash === '#music') {
+      choose(filters.find(button => button.getAttribute('aria-controls') === 'show-4'));
+      document.getElementById('music').scrollIntoView({block:'center'});
+    }
+  }
+  choose(filters[0]);
+  window.addEventListener('hashchange', syncFeatures);
+  syncFeatures();
 })();

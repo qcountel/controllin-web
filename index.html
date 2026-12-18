@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="styles.css?v=15">
   <link rel="stylesheet" href="menu-preview.css?v=7">
+  <link rel="stylesheet" href="dusk.css?v=2">
   <script>
     (function () {
       var l = null;
@@ -24,10 +25,8 @@
       document.documentElement.setAttribute('lang', l);
     })();
   </script>
-  <script src="main.js?v=3" defer></script>
+  <script src="main.js?v=4" defer></script>
   <script src="gamepad.js?v=15" defer></script>
-  <script src="menu-preview-data.js?v=6" defer></script>
-  <script src="menu-preview.js?v=7" defer></script>
 </head>
 <body>
   <header class="top shell">
@@ -57,94 +56,38 @@
     <!-- ======================= HERO ======================= -->
     <section class="hero shell">
       <div class="hero-copy">
-        <p class="eyebrow">CONTROLLIN 3.0.0 · MINECRAFT BEDROCK / WINDOWS</p>
-        <h1 class="hero-title">
-          <span lang="ru">Bedrock<br><em>с геймпадом.</em></span>
-          <span lang="en">Bedrock<br><em>with a gamepad.</em></span>
-        </h1>
-        <p class="hero-lead">
-          <span lang="ru">Управляй меню с геймпада, общайся с друзьями внутри клиента и настраивай игру под себя. В версии 3.0.0 появились Main Menu, Social, Viewmodel (PRO), обновлённая косметика и переработанный Motion Blur.</span>
-          <span lang="en">Navigate the menu with a gamepad, chat with friends inside the client and customise your game. Version 3.0.0 adds Main Menu, Social, Viewmodel (PRO), updated cosmetics and reworked Motion Blur.</span>
-        </p>
-
+        <p class="edition"><i></i>Minecraft Bedrock <span>/</span> Windows</p>
+        <h1 class="hero-title">Controllin<span>.</span></h1>
+        <p class="hero-lead"><span lang="ru">Настрой интерфейс, играй с геймпадом и общайся с друзьями прямо в игре.</span><span lang="en">Customize your HUD, play with a controller and chat with friends in game.</span></p>
         <div class="downloads">
           <a class="dl primary" id="download-launcher" href="https://github.com/qcountel/controllin/releases/download/injector/Controllin.Launcher.exe">
             <b><span aria-hidden="true">↓</span> <span lang="ru">Скачать лаунчер</span><span lang="en">Download launcher</span></b>
-            <small>Controllin Launcher · Windows</small>
+            <small>Windows x64 · v3.0.0</small>
           </a>
           <p class="download-notice">
             <span lang="ru">Взлом клиента и незаконное извлечение его компонентов могут привести к судебному иску. <a href="#protection">Подробнее</a></span>
             <span lang="en">Cracking the client or unlawfully extracting its components may lead to legal action. <a href="#protection">Learn more</a></span>
           </p>
-          <a class="preview-jump" href="#menu-preview"><span lang="ru">Попробовать меню</span><span lang="en">Try the menu</span> <span aria-hidden="true">→</span></a>
+
         </div>
       </div>
 
-      <div class="hero-side">
-      <figure class="pad" aria-label="Gamepad Viewer">
-        <div class="pad-bar">
-          <span>GAMEPAD VIEWER</span>
-          <div class="pad-skins" role="group" aria-label="Skin">
-            <button type="button" class="chip" data-skin="classic" aria-pressed="false">classic</button>
-            <button type="button" class="chip active" data-skin="v4pro" aria-pressed="true">v4pro</button>
-            <button type="button" class="chip" data-skin="ds4" aria-pressed="false">dualshock 4</button>
-            <button type="button" class="chip" data-skin="t8k" aria-pressed="false">tarantula 8k</button>
-            <button type="button" class="chip" data-skin="f1" aria-pressed="false">machenike f1</button>
-            <button type="button" class="chip" data-skin="zv" aria-pressed="false">zv ultimate</button>
-          </div>
-        </div>
-        <canvas class="pad-canvas" id="padCanvas" role="img" aria-label="Gamepad Viewer"></canvas>
-        <span class="pad-live" aria-hidden="true">LIVE</span>
-      </figure>
-      <a class="np" href="#music" aria-label="Music Player">
-        <div class="np-head"><span>MUSIC PLAYER</span><b class="tag">PRO</b><em class="new"><span lang="ru">НОВОЕ</span><span lang="en">NEW</span></em></div>
-        <div class="np-body">
-          <div class="eq" aria-hidden="true"><i style="animation-duration:0.9s;animation-delay:-0s"></i><i style="animation-duration:1.3s;animation-delay:-0.25s"></i><i style="animation-duration:1s;animation-delay:-0.1s"></i><i style="animation-duration:1.4s;animation-delay:-0.5s"></i><i style="animation-duration:0.8s;animation-delay:-0.3s"></i><i style="animation-duration:1.2s;animation-delay:-0.05s"></i><i style="animation-duration:1.5s;animation-delay:-0.35s"></i><i style="animation-duration:0.95s;animation-delay:-0.6s"></i><i style="animation-duration:1.25s;animation-delay:-0.15s"></i><i style="animation-duration:1.05s;animation-delay:-0.45s"></i><i style="animation-duration:1.35s;animation-delay:-0.2s"></i><i style="animation-duration:0.85s;animation-delay:-0.55s"></i><i style="animation-duration:1.15s;animation-delay:-0.4s"></i><i style="animation-duration:1.45s;animation-delay:-0.1s"></i></div>
-          <div class="np-text">
-            <b class="np-title">Satie - Gymnopédie No. 1</b>
-            <span class="np-sub"><span lang="ru">текст в небе · геймпад вибрирует под бас</span><span lang="en">lyrics in the sky · gamepad rumbles to the bass</span></span>
-          </div>
-        </div>
-        <div class="np-bar" aria-hidden="true"><i></i></div>
-      </a>
-      </div>
-    </section>
-
-    <div class="hero-meta shell">
-      <div class="versions">
-        <span class="label"><span lang="ru">Поддерживаемые версии</span><span lang="en">Supported versions</span></span>
-        <span class="ver">1.1.5</span>
-        <span class="ver">1.16.100.4</span>
-        <span class="ver">1.21.114</span>
-        <span class="ver"><span lang="ru">26.x (26.52–26.70)</span><span lang="en">26.x (26.52–26.70)</span></span>
-      </div>
-      <div class="links">
-        <a class="pill" href="https://discord.gg/WKd9nhzaP5" target="_blank" rel="noopener">Discord ↗</a>
-        <a class="pill" href="https://t.me/+rweTeGr1vOxjM2Qy" target="_blank" rel="noopener"><span lang="ru">Чат Controllin</span><span lang="en">Controllin chat</span> ↗</a>
-        <a class="pill" href="https://t.me/cntrlln" target="_blank" rel="noopener"><span lang="ru">Канал Controllin</span><span lang="en">Controllin channel</span> ↗</a>
-        <a class="pill" href="https://t.me/controllinSell_bot" target="_blank" rel="noopener"><i>PRO</i> @controllinSell_bot</a>
-        <a class="pill" href="https://t.me/anx1ous" target="_blank" rel="noopener"><i><span lang="ru">создатель</span><span lang="en">creator</span></i> @anx1ous</a>
-        <a class="pill" href="https://t.me/noizyone" target="_blank" rel="noopener"><i><span lang="ru">разработчик</span><span lang="en">developer</span></i> @noizyone</a>
-      </div>
-    </div>
-
-    <a class="back-home shell eyebrow" href="#top">← <span lang="ru">На главную</span><span lang="en">Home</span></a>
-
-    <section class="section shell" id="menu-preview" aria-labelledby="preview-heading">
-      <header class="section-head">
-        <h2 id="preview-heading"><span lang="ru">Меню Controllin</span><span lang="en">Controllin menu</span></h2>
-        <p class="section-lead"><span lang="ru">Модули Minecraft Bedrock 1.21.114. Настройки меняются в браузере.</span><span lang="en">Minecraft Bedrock 1.21.114 modules. Settings apply in your browser.</span></p>
-      </header>
+    <section class="demo" id="menu-preview" aria-labelledby="preview-heading">
+      <h2 id="preview-heading"><span lang="ru">Демо меню</span><span lang="en">Menu demo</span><button class="expand" type="button" aria-expanded="false"><span lang="ru">Развернуть ↗</span><span lang="en">Expand ↗</span><b>✕</b></button></h2>
       <div class="mp-window" data-menu-preview hidden>
         <div class="mp-bar">
           <div class="mp-brand"><b>Controllin</b><button type="button" class="mp-pro-pill" data-preview-pro>PRO · 267.67 ₽</button></div>
           <button type="button" class="mp-grip" aria-label="Move menu" title="Hold to drag"><i aria-hidden="true"></i></button>
           <div class="mp-bar-actions">
-            <span class="mp-version">v3.0.0 · Minecraft 1.21.114</span>
-            <button type="button" class="mp-action mp-visibility" aria-expanded="false" aria-controls="preview-body">+</button>
+            <span class="mp-version">v3.0.0 · Minecraft 1.16.100</span>
+            <button type="button" class="mp-action mp-visibility" aria-expanded="true" aria-controls="preview-body">+</button>
           </div>
         </div>
-        <div class="mp-layout" id="preview-body" hidden inert>
+        <div class="servers">
+          <div><strong>PARTNER</strong><b>EraseMC</b><code>erasemc.com</code><span>3/4 online · 300 ms</span><button type="button">Play</button></div>
+          <div><strong>PARTNER</strong><b>Coldness</b><code>coldness.pro</code><span>offline</span><button type="button">Play</button></div>
+        </div>
+        <div class="mp-layout" id="preview-body">
           <nav class="mp-categories" aria-label="Module categories"></nav>
           <div class="mp-list">
             <div class="mp-list-title">
@@ -159,7 +102,7 @@
         </div>
         <div class="mp-footer">
           <div class="mp-hints"><span><kbd>Arrows</kbd> select</span><span><kbd>Enter</kbd> on/off</span><span><kbd>Tab</kbd> section</span><span><kbd>F12</kbd> open/close</span></div>
-          <div class="mp-footer-actions">
+          <details class="diagnostics"><summary>diagnostics</summary><output></output></details><div class="mp-footer-actions">
             <button type="button" class="mp-action" data-preview-page="hud">HUD editor</button>
             <button type="button" class="mp-action" data-preview-eject>eject</button>
           </div>
@@ -168,42 +111,57 @@
       </div>
       <noscript><p><span lang="ru">Для предпросмотра нужен JavaScript.</span><span lang="en">The menu preview needs JavaScript.</span></p></noscript>
     </section>
+    </section>
+
+    <div class="hero-meta shell">
+      <div class="versions">
+        <span class="label"><span lang="ru">Поддерживаемые версии</span><span lang="en">Supported versions</span></span>
+        <span class="ver">1.1.5</span>
+        <span class="ver">1.16.100.4</span>
+        <span class="ver">1.21.114</span>
+        <span class="ver"><span lang="ru">26.x (26.52–26.71)</span><span lang="en">26.x (26.52–26.71)</span></span>
+      </div>
+      <div class="links">
+        <a class="pill" href="https://discord.gg/WKd9nhzaP5" target="_blank" rel="noopener">Discord ↗</a>
+        <a class="pill" href="https://t.me/+rweTeGr1vOxjM2Qy" target="_blank" rel="noopener"><span lang="ru">Чат Controllin</span><span lang="en">Controllin chat</span> ↗</a>
+        <a class="pill" href="https://t.me/cntrlln" target="_blank" rel="noopener"><span lang="ru">Канал Controllin</span><span lang="en">Controllin channel</span> ↗</a>
+        <a class="pill" href="https://t.me/controllinSell_bot" target="_blank" rel="noopener"><i>PRO</i> @controllinSell_bot</a>
+        <a class="pill" href="https://t.me/anx1ous" target="_blank" rel="noopener"><i><span lang="ru">создатель</span><span lang="en">creator</span></i> @anx1ous</a>
+        <a class="pill" href="tg://user?id=1284062183" target="_blank" rel="noopener"><i><span lang="ru">разработчик</span><span lang="en">developer</span></i> @noizyone</a>
+      </div>
+    </div>
+
+    <a class="back-home shell eyebrow" href="#top">← <span lang="ru">На главную</span><span lang="en">Home</span></a>
+
+
 
     <!-- ======================= FEATURES ======================= -->
     <section class="section shell" id="features">
-      <header class="section-head">
-        <h2><span lang="ru">Что умеет Controllin.</span><span lang="en">What Controllin does.</span></h2>
-      </header>
-
-      <article class="feature big">
-        <div class="num">01</div>
-        <div>
-          <h3><span lang="ru">Полная поддержка геймпада</span><span lang="en">Full gamepad support</span></h3>
-          <p>
-            <span lang="ru">Меню клиента целиком управляется с геймпада: курсор — стиком, выбор — кнопками, открытие — двойным START. Чувствительность камеры, мёртвая зона, скорость и чувствительность курсора в инвентаре настраиваются, а курсор остаётся на месте после повторного открытия инвентаря. Бинды модулей вешаются на кнопки геймпада и подтверждаются вибрацией.</span>
-            <span lang="en">The whole client menu works on a gamepad: cursor on the stick, buttons to pick, double START to open it. Camera sensitivity, dead zone, inventory cursor speed and sensitivity are adjustable, and the cursor stays where it was when you reopen the inventory. Module binds go on gamepad buttons and are confirmed with rumble.</span>
-          </p>
+      <div class="showcase">
+        <div class="show-copy">
+          <p class="eyebrow">Gamepad Viewer <b class="tag">PRO</b></p>
+          <h2><span lang="ru">Геймпад на экране</span><span lang="en">Gamepad on screen</span></h2>
+          <p><span lang="ru">Выбери один из шести скинов. Подключи геймпад и нажми кнопку, чтобы перейти от демо к своим нажатиям.</span><span lang="en">Pick one of six skins. Connect a controller and press any button to see your inputs. A demo plays when no controller is connected.</span></p>
+          <div class="pad-skins" role="group" aria-label="Skin">
+            <button type="button" class="chip" data-skin="classic" aria-pressed="false">Classic</button>
+            <button type="button" class="chip active" data-skin="v4pro" aria-pressed="true">V4 Pro</button>
+            <button type="button" class="chip" data-skin="ds4" aria-pressed="false">DualShock 4</button>
+            <button type="button" class="chip" data-skin="t8k" aria-pressed="false">Tarantula 8K</button>
+            <button type="button" class="chip" data-skin="f1" aria-pressed="false">Machenike F1</button>
+            <button type="button" class="chip" data-skin="zv" aria-pressed="false">ZV Ultimate</button>
+          </div>
+          <p class="show-tip"><span lang="ru">В игре дважды нажми <kbd>START</kbd>, чтобы открыть меню. Перемещай курсор стиком и назначай модули на кнопки.</span><span lang="en">In game, double-tap <kbd>START</kbd> to open the menu. Move the cursor with the stick and bind modules to buttons.</span></p>
         </div>
-      </article>
-
-      <div class="feature-grid">
-        <article class="feature">
-          <div class="num">02</div>
-          <h3>Gamepad Viewer <b class="tag">PRO</b></h3>
-          <p>
-            <span lang="ru">Нажатия геймпада на экране, как keystrokes. Скины v4pro и DualShock 4, свой цвет для каждой детали. Тот самый оверлей, что наверху страницы — подключи геймпад и попробуй.</span>
-            <span lang="en">Your gamepad inputs on screen, like keystrokes. v4pro and DualShock 4 skins, a colour for every part. The very overlay at the top of this page — plug in a gamepad and try it.</span>
-          </p>
-        </article>
-        <article class="feature">
-          <div class="num">03</div>
-          <h3>Fast Inventory <b class="tag">PRO</b></h3>
-          <p>
-            <span lang="ru">Инвентарь открывается мгновенно, не дожидаясь ответа сервера. На высоком пинге разница огромная.</span>
-            <span lang="en">The inventory opens instantly, without waiting for the server. Huge difference on high ping.</span>
-          </p>
-        </article>
-        <article class="feature">
+        <figure class="pad" aria-label="Gamepad Viewer">
+        <canvas class="pad-canvas" id="padCanvas" role="img" aria-label="Gamepad Viewer"></canvas>
+        <span class="pad-live" aria-hidden="true">LIVE</span>
+      </figure>
+      </div>
+      <div class="feature-nav"><h2><span lang="ru">Фишки</span><span lang="en">Features</span></h2><a href="#modules"><span lang="ru">Все модули</span><span lang="en">All modules</span> →</a></div>
+      <div class="feature-filter" role="group" aria-label="Категории / Categories"><button type="button" aria-controls="show-0" aria-pressed="true"><span lang="ru">В игре</span><span lang="en">Gameplay</span></button><button type="button" aria-controls="show-1" aria-pressed="false"><span lang="ru">Интерфейс</span><span lang="en">Interface</span></button><button type="button" aria-controls="show-2" aria-pressed="false"><span lang="ru">Оформление</span><span lang="en">Appearance</span></button><button type="button" aria-controls="show-3" aria-pressed="false"><span lang="ru">Производительность</span><span lang="en">Performance</span></button><button type="button" aria-controls="show-4" aria-pressed="false"><span lang="ru">Музыка и общение</span><span lang="en">Music and chat</span></button></div>
+      <div class="feature-grid" id="show-0"><article class="feature"><h3>Teleport Sync <b class="tag">PRO</b></h3><p><span lang="ru">Убирает рывок назад после телепортации другого игрока. В 1.16 также синхронизирует полёт жемчуга Края с сервером.</span><span lang="en">Prevents remote players from snapping back after a teleport. On 1.16 it also syncs ender pearl flight with the server.</span></p></article>
+<article class="feature"><h3>Hitbox</h3><p><span lang="ru">Показывает границы сущностей и направление взгляда. В 1.16 можно выделить цель под прицелом.</span><span lang="en">See entity bounds and look direction. On 1.16 you can highlight the target under your crosshair.</span></p></article>
+<article class="feature">
           <div class="num">04</div>
           <h3>Replay <b class="tag">PRO</b></h3>
           <p>
@@ -211,47 +169,7 @@
             <span lang="en">Record and watch replays: the client captures session packets and plays them back in a separate temporary world. Free camera, seeking and 0.25×–4× speed. Available on 1.1.5, 1.16 and 26.x.</span>
           </p>
         </article>
-        <article class="feature">
-          <div class="num">05</div>
-          <h3>Crosshair &amp; CPS Counter <b class="tag">PRO</b></h3>
-          <p>
-            <span lang="ru">Свой прицел — форма, цвет, размер — и счётчик кликов в секунду: мышь и геймпад отдельно.</span>
-            <span lang="en">A custom crosshair — shape, colour, size — plus a clicks-per-second counter: mouse and gamepad separately.</span>
-          </p>
-        </article>
-        <article class="feature">
-          <div class="num">06</div>
-          <h3>Custom Fog &amp; Weather <b class="tag">PRO</b></h3>
-          <p>
-            <span lang="ru">Свой цвет и плотность тумана, своя погода на экране: ясно, дождь или гроза — независимо от сервера.</span>
-            <span lang="en">Your own fog colour and density, your own weather on screen: clear, rain or thunder — regardless of the server.</span>
-          </p>
-        </article>
-        <article class="feature">
-          <div class="num">07</div>
-          <h3>Motion Blur &amp; Low HP <b class="tag">PRO</b></h3>
-          <p>
-            <span lang="ru">Полностью переработанное плавное и естественное размытие в движении с 4 режимами, плюс красная виньетка по краям экрана при низком здоровье.</span>
-            <span lang="en">Completely reworked smooth and natural motion blur with 4 blur modes, plus a red vignette at the screen edges when your health runs low.</span>
-          </p>
-        </article>
-        <article class="feature">
-          <div class="num">08</div>
-          <h3>No Overlay &amp; Hit Color <b class="tag">PRO</b></h3>
-          <p>
-            <span lang="ru">Убирает тыкву и огонь с экрана и красит вспышку при попадании по мобу или игроку в свой цвет.</span>
-            <span lang="en">Removes the pumpkin and fire overlays and recolours the hit flash on mobs and players.</span>
-          </p>
-        </article>
-        <article class="feature">
-          <div class="num">09</div>
-          <h3>Hitbox</h3>
-          <p>
-            <span lang="ru">Хитбоксы сущностей в мире, как F3 + B в Java.</span>
-            <span lang="en">Entity hitboxes in the world, like F3 + B in Java.</span>
-          </p>
-        </article>
-        <article class="feature">
+<article class="feature">
           <div class="num">10</div>
           <h3>Hide Recipes</h3>
           <p>
@@ -259,7 +177,8 @@
             <span lang="en">Removes the recipe book from the inventory and crafting table — LT/RT no longer open it by accident.</span>
           </p>
         </article>
-        <article class="feature">
+<article class="feature"><h3>Fast Inventory <b class="tag">PRO</b></h3><p><span lang="ru">Открывает инвентарь до ответа сервера. Особенно заметно при высокой задержке.</span><span lang="en">Open your inventory before the server responds. Especially useful on high latency connections.</span></p></article>
+<article class="feature">
           <div class="num">11</div>
           <h3>Item Delay Fix</h3>
           <p>
@@ -267,7 +186,7 @@
             <span lang="en">Removes the 200 ms item use delay after an attack.</span>
           </p>
         </article>
-        <article class="feature">
+<article class="feature">
           <div class="num">12</div>
           <h3>No Cam Reset &amp; No Hurt Cam</h3>
           <p>
@@ -275,63 +194,19 @@
             <span lang="en">The server can no longer turn your camera, and it doesn't shake when you're hurt — your aim stays where you look.</span>
           </p>
         </article>
-        <article class="feature">
-          <div class="num">13</div>
-          <h3>Auto Sprint &amp; Back Sprint <b class="tag">PRO</b></h3>
-          <p>
-            <span lang="ru">Бег без зажатия кнопки и бег назад — и с клавиатуры (S), и стиком.</span>
-            <span lang="en">Sprint without holding a button, and sprint while walking backward — on the keyboard (S) and on the stick.</span>
-          </p>
-        </article>
-        <article class="feature">
+<article class="feature"><h3>Auto Sprint · Back Sprint</h3><p><span lang="ru">Auto Sprint включает бег автоматически. С PRO можно включить бег назад через Back Sprint.</span><span lang="en">Auto Sprint starts sprinting automatically. PRO adds backward sprinting with Back Sprint.</span></p></article>
+<article class="feature">
           <div class="num">14</div>
           <h3>Quick Turn &amp; Vibration <b class="tag">PRO</b></h3>
           <p>
             <span lang="ru">Кнопка/бинда разворачивает камеру на заданный угол, а геймпад вибрирует на урон, удары и сломанные блоки.</span>
             <span lang="en">A key/bind turns the camera by a set angle, and the gamepad rumbles on damage, hits and broken blocks.</span>
           </p>
-        </article>
-        <article class="feature">
-          <div class="num">15</div>
-          <h3>Minimal GUI Scale &amp; Self Nametag <b class="tag">PRO</b></h3>
-          <p>
-            <span lang="ru">Минимальный размер интерфейса и свой ник над головой от третьего лица.</span>
-            <span lang="en">The smallest GUI scale and your own nametag in third person.</span>
-          </p>
-        </article>
-        <article class="feature">
-          <div class="num">16</div>
-          <h3>Module List &amp; Bind Feedback</h3>
-          <p>
-            <span lang="ru">Список включённых модулей на экране — сортировка, цвета, анимация, скрытые модули — и подсказка с вибрацией при срабатывании бинда.</span>
-            <span lang="en">Enabled modules on screen — sorting, colours, animation, hidden modules — plus an on-screen note and rumble when a bind fires.</span>
-          </p>
-        </article>
-        <article class="feature">
-          <div class="num">17</div>
-          <h3>FPS Counter &amp; Fullbright</h3>
-          <p>
-            <span lang="ru">FPS, время кадра и сколько стоят оверлеи, плюс максимальная яркость в один клик.</span>
-            <span lang="en">FPS, frame time and what the overlays cost, plus maximum gamma in one click.</span>
-          </p>
-        </article>
-        <article class="feature">
-          <div class="num">18</div>
-          <h3>FPS Boost &amp; Low Latency</h3>
-          <p>
-            <span lang="ru">FPS Boost отдаёт игре приоритет процессора и видеокарты. Low Latency настраивает очередь кадров, плавность их вывода и обработку коротких нажатий на геймпаде.</span>
-            <span lang="en">FPS Boost gives the game CPU and GPU priority. Low Latency lets you tune the frame queue, frame pacing and short gamepad taps.</span>
-          </p>
-        </article>
-        <article class="feature" id="music">
-          <div class="num">19</div>
-          <h3>Music Player <b class="tag">PRO</b></h3>
-          <p>
-            <span lang="ru">Играет твою музыку прямо в игре: папка с треками или ссылка — скачает сам. Текст песни появляется в небе в такт музыке, а геймпад вибрирует под бас. Любое действие — пауза, следующий трек, громкость, перемотка — вешается на клавишу и кнопку геймпада.</span>
-            <span lang="en">Plays your music in the game: your music folder, or paste a link and it downloads. Lyrics appear in the sky in time with the song, and the gamepad rumbles to the bass. Every action — pause, next track, volume, seek — goes on a key and a gamepad button.</span>
-          </p>
-        </article>
-        <article class="feature">
+        </article></div>
+      <div class="feature-grid" id="show-1"><article class="feature"><h3>Notifications</h3><p><span lang="ru">Приглашения, сообщения, оповещения и текущий трек появляются в одном виджете HUD.</span><span lang="en">See invitations, chat messages, alerts and the current track in one HUD widget.</span></p></article>
+<article class="feature"><h3>Waypoints</h3><p><span lang="ru">Отмечай места в мире и следи за направлением по компасу вверху экрана.</span><span lang="en">Mark locations and follow the compass at the top of the screen.</span></p></article>
+<article class="feature"><h3>Armor HUD · Potion Timers</h3><p><span lang="ru">Следи за прочностью брони и временем до окончания эффектов, не открывая инвентарь.</span><span lang="en">Track armor durability and remaining effect times without opening your inventory.</span></p></article>
+<article class="feature">
           <div class="num">20</div>
           <h3>Main Menu</h3>
           <p>
@@ -339,21 +214,82 @@
             <span lang="en">A custom client main menu with theme, animation, 3D character and button layout customisation.</span>
           </p>
         </article>
-        <article class="feature">
-          <div class="num">21</div>
-          <h3>Social</h3>
+<article class="feature">
+          <div class="num">16</div>
+          <h3>Module List &amp; Bind Feedback</h3>
           <p>
-            <span lang="ru">Общение прямо внутри клиента: система друзей и личные сообщения, глобальный и групповые чаты, настройка профиля и уведомлений.</span>
-            <span lang="en">Chat right inside the client: friends system and direct messages, global and group chats, profile and notification customisation.</span>
+            <span lang="ru">Список включённых модулей на экране — сортировка, цвета, анимация, скрытые модули — и подсказка с вибрацией при срабатывании бинда.</span>
+            <span lang="en">Enabled modules on screen — sorting, colours, animation, hidden modules — plus an on-screen note and rumble when a bind fires.</span>
           </p>
         </article>
-        <article class="feature">
+<article class="feature">
+          <div class="num">05</div>
+          <h3>Crosshair &amp; CPS Counter <b class="tag">PRO</b></h3>
+          <p>
+            <span lang="ru">Свой прицел — форма, цвет, размер — и счётчик кликов в секунду: мышь и геймпад отдельно.</span>
+            <span lang="en">A custom crosshair — shape, colour, size — plus a clicks-per-second counter: mouse and gamepad separately.</span>
+          </p>
+        </article>
+<article class="feature">
+          <div class="num">15</div>
+          <h3>Minimal GUI Scale &amp; Self Nametag <b class="tag">PRO</b></h3>
+          <p>
+            <span lang="ru">Минимальный размер интерфейса и свой ник над головой от третьего лица.</span>
+            <span lang="en">The smallest GUI scale and your own nametag in third person.</span>
+          </p>
+        </article></div>
+      <div class="feature-grid" id="show-2"><article class="feature"><h3>Cosmetics <b class="tag">PRO</b></h3><p><span lang="ru">Примеряй плащи, крылья и аксессуары в 3D. Выбери питомца и настрой, чьи образы ты видишь в игре.</span><span lang="en">Preview capes, wings and accessories in 3D. Pick a pet and choose whose cosmetics appear in game.</span></p></article>
+<article class="feature">
           <div class="num">22</div>
           <h3>Viewmodel <b class="tag">PRO</b></h3>
           <p>
             <span lang="ru">Гибкая настройка положения, размера и поворота рук и предметов в первом лице, а также 4 стиля анимации удара.</span>
             <span lang="en">Fine-tune position, scale and rotation of hands and items in first person, plus 4 swing animation styles.</span>
           </p>
+        </article>
+<article class="feature"><h3>Motion Blur · Low HP <b class="tag">PRO</b></h3><p><span lang="ru">Выбери один из четырёх режимов размытия в движении. Low HP подсветит края экрана, когда останется мало здоровья.</span><span lang="en">Choose from four motion blur modes. Low HP highlights the screen edges when your health gets low.</span></p></article>
+<article class="feature">
+          <div class="num">06</div>
+          <h3>Custom Fog &amp; Weather <b class="tag">PRO</b></h3>
+          <p>
+            <span lang="ru">Свой цвет и плотность тумана, своя погода на экране: ясно, дождь или гроза — независимо от сервера.</span>
+            <span lang="en">Your own fog colour and density, your own weather on screen: clear, rain or thunder — regardless of the server.</span>
+          </p>
+        </article>
+<article class="feature">
+          <div class="num">08</div>
+          <h3>No Overlay &amp; Hit Color <b class="tag">PRO</b></h3>
+          <p>
+            <span lang="ru">Убирает тыкву и огонь с экрана и красит вспышку при попадании по мобу или игроку в свой цвет.</span>
+            <span lang="en">Removes the pumpkin and fire overlays and recolours the hit flash on mobs and players.</span>
+          </p>
+        </article></div>
+      <div class="feature-grid" id="show-3"><article class="feature"><h3>Perf Engine</h3><p><span lang="ru">В 1.16 и 1.21 оптимизирует отрисовку интерфейса и текста. Набор настроек зависит от версии игры.</span><span lang="en">Optimizes HUD and text rendering on 1.16 and 1.21. Options vary by game version.</span></p></article>
+<article class="feature"><h3>AltTabFix</h3><p><span lang="ru">Игра продолжает отрисовывать мир при переключении окон и не открывает меню паузы.</span><span lang="en">Keep the world rendering when switching windows without opening the pause menu.</span></p></article>
+<article class="feature">
+          <div class="num">17</div>
+          <h3>FPS Counter &amp; Fullbright</h3>
+          <p>
+            <span lang="ru">FPS, время кадра и сколько стоят оверлеи, плюс максимальная яркость в один клик.</span>
+            <span lang="en">FPS, frame time and what the overlays cost, plus maximum gamma in one click.</span>
+          </p>
+        </article>
+<article class="feature">
+          <div class="num">18</div>
+          <h3>FPS Boost &amp; Low Latency</h3>
+          <p>
+            <span lang="ru">FPS Boost отдаёт игре приоритет процессора и видеокарты. Low Latency настраивает очередь кадров, плавность их вывода и обработку коротких нажатий на геймпаде.</span>
+            <span lang="en">FPS Boost gives the game CPU and GPU priority. Low Latency lets you tune the frame queue, frame pacing and short gamepad taps.</span>
+          </p>
+        </article></div>
+      <div class="feature-grid" id="show-4">
+        <article class="feature" id="music">
+          <h3>Music Player <b class="tag">PRO</b><span class="eq" aria-hidden="true"><i style="animation-duration:0.9s;animation-delay:-0s"></i><i style="animation-duration:1.3s;animation-delay:-0.25s"></i><i style="animation-duration:1s;animation-delay:-0.1s"></i><i style="animation-duration:1.4s;animation-delay:-0.5s"></i><i style="animation-duration:0.8s;animation-delay:-0.3s"></i><i style="animation-duration:1.2s;animation-delay:-0.05s"></i><i style="animation-duration:1.5s;animation-delay:-0.35s"></i><i style="animation-duration:0.95s;animation-delay:-0.6s"></i><i style="animation-duration:1.25s;animation-delay:-0.15s"></i><i style="animation-duration:1.05s;animation-delay:-0.45s"></i><i style="animation-duration:1.35s;animation-delay:-0.2s"></i><i style="animation-duration:0.85s;animation-delay:-0.55s"></i><i style="animation-duration:1.15s;animation-delay:-0.4s"></i><i style="animation-duration:1.45s;animation-delay:-0.1s"></i></span></h3>
+          <p><span lang="ru">Выбери папку с треками или вставь ссылку. Текст песни появится в небе, а геймпад завибрирует в такт басу. Назначь паузу и смену трека на удобные кнопки.</span><span lang="en">Choose a music folder or paste a link. See lyrics in the sky and feel the bass through your controller. Bind pause and skip to your favorite buttons.</span></p>
+        </article>
+        <article class="feature">
+          <h3>Social</h3>
+          <p><span lang="ru">Добавляй друзей и общайся прямо в игре. Пиши в личные сообщения, создай групповой чат или присоединяйся к общему. Уведомления можно настроить в профиле.</span><span lang="en">Add friends and chat in game. Send a direct message, start a group chat or join the global conversation. Customize your profile and notifications.</span></p>
         </article>
       </div>
     </section>
@@ -364,16 +300,17 @@
         <p class="eyebrow"><span lang="ru">МОДУЛИ</span><span lang="en">MODULES</span></p>
         <h2><span lang="ru">Все модули.</span><span lang="en">All modules.</span></h2>
         <p class="section-lead">
-          <span lang="ru">Новые и обновлённые модули 3.0.0 идут первыми. Доступность модулей зависит от версии игры.</span>
-          <span lang="en">New and updated modules in 3.0.0 are listed first. Module availability depends on your game version.</span>
+          <span lang="ru">Набор модулей зависит от версии Minecraft Bedrock.</span>
+          <span lang="en">Module availability depends on your Minecraft Bedrock version.</span>
         </p>
       </header>
 
       <div class="mod-cols">
         <div class="mod-col">
-          <div class="mod-col-head"><span lang="ru">БЕСПЛАТНО</span><span lang="en">FREE</span><b>45</b></div>
+          <div class="mod-col-head"><span lang="ru">БЕСПЛАТНО</span><span lang="en">FREE</span><b>46</b></div>
           <ul class="mods">
             <li><b>Main Menu</b><span lang="ru">собственное главное меню с настройкой оформления, анимаций и расположения кнопок</span><span lang="en">custom main menu with theme, animation and button layout settings</span></li>
+            <li><b>Notifications</b><span lang="ru">сообщения, приглашения и текущий трек в одном виджете</span><span lang="en">messages, invites and the current track in one widget</span></li>
             <li><b>Social</b><span lang="ru">общение внутри клиента: друзья, личные сообщения, глобальный и групповые чаты, профиль и уведомления</span><span lang="en">in-client social: friends, direct messages, global and group chats, profile and notification customisation</span></li>
             <li><b>Block Overlay</b><span lang="ru">контур и заливка выбранного блока с настройкой цвета</span><span lang="en">custom outline and fill for the selected block</span></li>
             <li><b>Waypoints</b><span lang="ru">метки для каждого сервера и компас вверху экрана</span><span lang="en">per-server markers and a compass at the top of the screen</span></li>
@@ -400,7 +337,7 @@
             <li><b>VSync</b><span lang="ru">вертикальная синхронизация в один клик</span><span lang="en">toggle vsync in one click</span></li>
             <li><b>FPS Boost</b><span lang="ru">игра первой получает процессор и видеокарту, без энергосбережения Windows</span><span lang="en">the game gets the CPU and the GPU first, no Windows power throttling</span></li>
             <li><b>Low Latency</b><span lang="ru">снижает задержку ввода: настройки очереди кадров, плавности их вывода и обработки коротких нажатий на геймпаде</span><span lang="en">reduces input lag with settings for the frame queue, frame pacing and short gamepad taps</span></li>
-            <li><b>Perf Engine</b><span lang="ru">HUD Optimization кэширует 2D-интерфейс. Модуль ускоряет отрисовку текста и ников, а Entity Culling пропускает сущности за блоками и вне поля зрения. В загруженных локациях FPS может вырасти до 2 раз (1.16.100.4).</span><span lang="en">HUD Optimization caches the 2D interface. The module speeds up text and nametag rendering, while Entity Culling skips entities hidden by blocks or outside the camera's view. FPS can be up to 2× higher in busy areas (1.16.100.4).</span></li>
+            <li><b>Perf Engine</b><span lang="ru">оптимизирует отрисовку HUD и текста в 1.16 и 1.21</span><span lang="en">optimizes HUD and text rendering in 1.16 and 1.21</span></li>
             <li><b>Fullbright</b><span lang="ru">максимальная яркость</span><span lang="en">maximum gamma</span></li>
             <li><b>FPS Counter</b><span lang="ru">FPS, время кадра и сколько стоят оверлеи</span><span lang="en">fps, frame time and overlay cost</span></li>
             <li><b>Hitbox</b><span lang="ru">хитбоксы сущностей, как F3 + B в Java</span><span lang="en">entity hitboxes, like F3 + B in Java</span></li>
@@ -427,7 +364,7 @@
             <li><b>Cosmetics</b><span lang="ru">полностью переработанное 3D-меню, 12 питомцев (теперь играют друг с другом), 5 характеров, 16 палитр, плащи, крылья, шляпы, эффекты, 4 стиля Projectile Trail, аксессуары (включая катану) и фильтры видимости. Другие игроки видят твой образ через Controllin Tag.</span><span lang="en">redesigned 3D preview menu, 12 pets (now interacting with each other), 5 personalities, 16 palettes, capes, wings, hats, effects, 4 Projectile Trail styles, accessories (including Katana) and visibility filters. Other players see your look through Controllin Tag.</span></li>
             <li><b>Motion Blur</b><span lang="ru">полностью переработанное плавное и естественное размытие в движении, 4 режима размытия</span><span lang="en">reworked smooth and natural motion blur with 4 blur modes</span></li>
             <li><b>Chunk Animator</b><span lang="ru">анимация чанков при входе в мир и по мере их загрузки: Rise, Pulse и Drop</span><span lang="en">animates chunks when you join a world and as they load: Rise, Pulse and Drop</span></li>
-            <li><b>Gamepad Viewer</b><span lang="ru">нажатия геймпада на экране, скины и цвета</span><span lang="en">gamepad inputs on screen, skins and colours</span></li>
+            <li><b>Gamepad Viewer</b><span lang="ru">нажатия на экране, шесть скинов и настройка цветов</span><span lang="en">live controller inputs, six skins and custom colors</span></li>
             <li><b>Fast Inventory</b><span lang="ru">инвентарь открывается мгновенно</span><span lang="en">the inventory opens instantly</span></li>
             <li><b>Back Sprint</b><span lang="ru">бег назад</span><span lang="en">sprint backward</span></li>
             <li><b>Replay</b><span lang="ru">запись и просмотр реплеев, своя камера (1.1.5, 1.16 и 26.x)</span><span lang="en">record and watch replays, free camera (1.1.5, 1.16 and 26.x)</span></li>
@@ -436,7 +373,7 @@
             <li><b>Custom Fog</b><span lang="ru">свой цвет и плотность тумана</span><span lang="en">own fog colour and density</span></li>
             <li><b>Weather</b><span lang="ru">своя погода на экране: ясно, дождь, гроза</span><span lang="en">own weather on screen: clear, rain, thunder</span></li>
             <li><b>Shaders</b><span lang="ru">Адаптация Complementary Shaders из Minecraft Java Edition. Можно выбрать пресет качества, измерение и время суток (1.1.5 / 1.16.100.4).</span><span lang="en">A port of Complementary Shaders from Minecraft Java Edition with quality presets, dimension selection and time-of-day controls (1.1.5 / 1.16.100.4).</span></li>
-            <li><b>Teleport Sync</b><span lang="ru">Мгновенно отображает телепорты других игроков, убирает рывок назад и распознаёт резкие перемещения без метки телепорта</span><span lang="en">Shows other players’ teleports instantly, prevents snapback and detects sudden moves without a teleport flag</span></li>
+            <li><b>Teleport Sync</b><span lang="ru">устраняет рывки при телепортации и синхронизирует жемчуг Края в 1.16</span><span lang="en">smooths remote teleports and syncs ender pearls on 1.16</span></li>
             <li><b>Low HP Warning</b><span lang="ru">красная виньетка при низком здоровье</span><span lang="en">red vignette at low health</span></li>
             <li><b>No Overlay</b><span lang="ru">без тыквы и огня на экране</span><span lang="en">no pumpkin or fire overlay</span></li>
             <li><b>Hit Color</b><span lang="ru">свой цвет вспышки при попадании</span><span lang="en">own colour of the hit flash</span></li>
@@ -461,8 +398,8 @@
         <h2><span lang="ru">Что внутри.</span><span lang="en">What's inside.</span></h2>
       </header>
       <div class="inside">
-        <div><h3><span lang="ru">Своё меню</span><span lang="en">Own menu</span></h3><p><span lang="ru">Меню на egui поверх DirectX 11, на 1.21.114 и 26.52–26.70 — через мост DirectX 11on12. Работает с мышью, клавиатурой и геймпадом, открывается по Insert / F12 или двойному START. Есть собственное главное меню и стиль оформления Pixel.</span><span lang="en">An egui menu on top of DirectX 11, on 1.21.114 and 26.52–26.70 through a DirectX 11on12 bridge. Works with mouse, keyboard and gamepad, opens on Insert / F12 or double START. Includes a custom main menu and the Pixel style.</span></p></div>
-        <div><h3><span lang="ru">Девять версий</span><span lang="en">Nine versions</span></h3><p><span lang="ru">Один клиент под 1.1.5, 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62, 26.63, 26.65 и 26.70: лаунчер сам скачивает сборку под твою версию игры, все 26.x в одной сборке, один DLL.</span><span lang="en">One client for 1.1.5, 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62, 26.63, 26.65 and 26.70: the launcher downloads the build for your game version, all 26.x in one build, one DLL.</span></p></div>
+        <div><h3><span lang="ru">Своё меню</span><span lang="en">Own menu</span></h3><p><span lang="ru">Меню на egui поверх DirectX 11, на 1.21.114 и 26.52–26.71 — через мост DirectX 11on12. Работает с мышью, клавиатурой и геймпадом, открывается по Insert / F12 или двойному START. Есть собственное главное меню и стиль оформления Pixel.</span><span lang="en">An egui menu on top of DirectX 11, on 1.21.114 and 26.52–26.71 through a DirectX 11on12 bridge. Works with mouse, keyboard and gamepad, opens on Insert / F12 or double START. Includes a custom main menu and the Pixel style.</span></p></div>
+        <div><h3><span lang="ru">Десять версий</span><span lang="en">Ten versions</span></h3><p><span lang="ru">Один клиент под 1.1.5, 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62, 26.63, 26.65, 26.70 и 26.71. Лаунчер подбирает сборку под версию игры.</span><span lang="en">One client for 1.1.5, 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62, 26.63, 26.65, 26.70 and 26.71. The launcher picks the build for your game version.</span></p></div>
         <div><h3>Replay</h3><p><span lang="ru">Запись сессии в файл, список записей и просмотр в отдельном временном мире — со своей камерой и скоростью. Доступен на 1.1.5, 1.16 и 26.x.</span><span lang="en">Session recording to a file, a recording picker and playback in a separate temporary world — with a free camera and speed control. Available on 1.1.5, 1.16 and 26.x.</span></p></div>
         <div><h3><span lang="ru">Конфиги</span><span lang="en">Configs</span></h3><p><span lang="ru">Включённые модули, бинды, цвета и ползунки сохраняются и подхватываются при следующем запуске. У каждой версии игры своя папка конфигов, экспорт и импорт — через обычное окно выбора файла.</span><span lang="en">Enabled modules, binds, colours and sliders are saved and loaded on the next start. Each game version has its own config folder, export and import go through a regular file dialog.</span></p></div>
         <div><h3><span lang="ru">Лаунчер</span><span lang="en">Launcher</span></h3><p><span lang="ru">Лаунчер Controllin сам запускает игру, скачивает свежую версию клиента из GitHub-релизов, выдаёт нужные права и подключает клиент.</span><span lang="en">The Controllin Launcher starts the game, downloads the latest client from GitHub releases, sets the needed permissions and loads the client.</span></p></div>
@@ -534,7 +471,7 @@
       <div class="faq">
         <details>
           <summary><span lang="ru">На каких версиях работает?</span><span lang="en">Which game versions are supported?</span></summary>
-          <p><span lang="ru">Minecraft Bedrock 1.1.5, 1.16.100.4, 1.21.114 (1.21.114.01), 26.52 (1.26.52.3), 26.60 (1.26.60.5), 26.62 (1.26.62.1), 26.63 (1.26.63.1), 26.65 и 26.70 для Windows. FreeLook не работает на 1.16.100.4.</span><span lang="en">Minecraft Bedrock 1.1.5, 1.16.100.4, 1.21.114 (1.21.114.01), 26.52 (1.26.52.3), 26.60 (1.26.60.5), 26.62 (1.26.62.1), 26.63 (1.26.63.1), 26.65 and 26.70 for Windows. FreeLook does not work on 1.16.100.4.</span></p>
+          <p><span lang="ru">Minecraft Bedrock 1.1.5, 1.16.100.4, 1.21.114 (1.21.114.01), 26.52 (1.26.52.3), 26.60 (1.26.60.5), 26.62 (1.26.62.1), 26.63 (1.26.63.1), 26.65, 26.70 и 26.71 для Windows. FreeLook не работает на 1.16.100.4.</span><span lang="en">Minecraft Bedrock 1.1.5, 1.16.100.4, 1.21.114 (1.21.114.01), 26.52 (1.26.52.3), 26.60 (1.26.60.5), 26.62 (1.26.62.1), 26.63 (1.26.63.1), 26.65, 26.70 and 26.71 for Windows. FreeLook does not work on 1.16.100.4.</span></p>
         </details>
         <details>
           <summary><span lang="ru">Чем отличаются версии?</span><span lang="en">How do the versions differ?</span></summary>
@@ -593,7 +530,7 @@
           <ul class="pro-list no">
             <li><span lang="ru"><b>Не понравилась функция.</b> PRO работает, но какая-то функция не понравилась, не подошла или вы передумали.</span><span lang="en"><b>You didn't like a feature.</b> PRO works, but a feature didn't suit you or you changed your mind.</span></li>
             <li><span lang="ru"><b>Ключ уже работал.</b> PRO успешно активировался и работал.</span><span lang="en"><b>The key already worked.</b> PRO was activated and worked.</span></li>
-            <li><span lang="ru"><b>Неподходящие условия.</b> Не Windows, версия игры не из списка (1.1.5, 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62, 26.63, 26.65, 26.70), нет интернета, антивирус блокирует лаунчер, а добавить его в исключения вы не хотите.</span><span lang="en"><b>Unsupported setup.</b> Not Windows, a game version outside the list (1.1.5, 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62, 26.63, 26.65, 26.70), no internet, or your antivirus blocks the launcher and you won't add an exception.</span></li>
+            <li><span lang="ru"><b>Неподходящие условия.</b> Не Windows, версия игры не из списка (1.1.5, 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62, 26.63, 26.65, 26.70, 26.71), нет интернета, антивирус блокирует лаунчер, а добавить его в исключения вы не хотите.</span><span lang="en"><b>Unsupported setup.</b> Not Windows, a game version outside the list (1.1.5, 1.16.100.4, 1.21.114, 26.52, 26.60, 26.62, 26.63, 26.65, 26.70, 26.71), no internet, or your antivirus blocks the launcher and you won't add an exception.</span></li>
             <li><span lang="ru"><b>Нарушение правил.</b> Передача или перепродажа ключа, взлом или изменение клиента — ключ отзывается без возврата.</span><span lang="en"><b>Breaking the rules.</b> Sharing or reselling the key, cracking or modifying the client — the key is revoked with no refund.</span></li>
           </ul>
         </div>

@@ -71,9 +71,8 @@ window.ControllinMenuPreview = (() => {
   ];
 
   const featured = [
-    'main_menu', 'viewmodel', 'cosmetics', 'social', 'motion_blur', 'gamepad_viewer',
-    'block_overlay', 'waypoints', 'combat_stats', 'armor_hud', 'potion_hud',
-    'crosshair', 'fps_counter', 'hide_recipes', 'hitbox', 'music_player',
+    'gamepad_viewer', 'crosshair', 'fps_counter', 'motion_blur', 'hide_recipes',
+    'hitbox', 'fullbright', 'music_player', 'zoom', 'cps_counter',
   ];
 
   const native = {
@@ -148,7 +147,7 @@ window.ControllinMenuPreview = (() => {
   const categories = {
     All: 'Все|All', Tweaks: 'Твики|Tweaks', Visual: 'Графика|Visual', HUD: 'HUD',
     Performance: 'Производительность|Performance', Gamepad: 'Геймпад|Gamepad',
-    Settings: 'Настройки|Settings', Other: 'Другое|Other', Configs: 'Конфиги|Configs',
+    Settings: 'Настройки|Settings', Other: 'Другое|Other', Social: 'Social', Configs: 'Конфиги|Configs',
   };
 
   const themes = {
@@ -182,8 +181,8 @@ window.ControllinMenuPreview = (() => {
     menu_settings: [
       select('style', 'Стиль меню|Menu style', ['Modern', 'Pixel', 'ERASE'], 2),
       select('theme', 'Палитра|Palette', Object.keys(themes)),
-      color('eraseAccent', 'Акцент|Accent', '#c2457a'),
-      color('eraseBackground', 'Фон|Background', '#101012'),
+      color('eraseAccent', 'Акцент|Accent', '#d65959'),
+      color('eraseBackground', 'Фон|Background', '#0b0d0c'),
       select('layout', 'Расположение модулей|Menu layout', ['Список|Classic', 'Сетка|Feature Grid'], 1),
       range('scale', 'Масштаб меню|Menu scale', .7, 1.4, .05, 1),
       range('width', 'Ширина|Width', .7, 1.4, .01, 1),

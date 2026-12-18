@@ -33,7 +33,7 @@
   const clipUrls = new Map();
   let motionBuffer = null;
   let motionLoading = false;
-  const storageKey = 'controllin.menu-preview.121';
+  const storageKey = 'controllin.menu-preview.dusk116';
   const defaultHud = {
     fps_counter: [14, 14], ping_counter: [84, 14], cps_counter: [14, 30], keystrokes: [19, 78],
     gamepad_viewer: [80, 77], gamepad_battery: [85, 30], module_list: [85, 50],
@@ -80,7 +80,10 @@
     return result;
   }
 
-  let state = cleanState();
+  let state = cleanState({
+    enabled: { fps_counter:true, hide_recipes:true, hitbox:true, fullbright:true, music_player:true },
+    values: { gamepad_viewer: { skin:2, size:1.65, corner:0 } }
+  });
   let profiles = new Map();
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
@@ -95,7 +98,7 @@
   let page = 'modules';
   let capture = null;
   let collapsed = layout.hidden;
-  let showPro = false;
+  let showPro = true;
   let statusTimer;
   let sampleCanvas;
   let previewStarted = 0;
@@ -155,7 +158,7 @@
     const query = search.value.trim().toLowerCase();
     const matches = modules.filter(module => query
       ? [module.name, module.id, description(module, 'ru'), description(module)].some(text => text.toLowerCase().includes(query))
-      : category === 'All' || module.category === category);
+      : category === 'Social' ? module.id === 'social' : category === 'All' || module.category === category);
     if (category !== 'All' || query) return matches;
     const rank = module => {
       const index = featured.indexOf(module.id);
@@ -255,6 +258,7 @@
       Visual: 'M-7-7h5v5h-5z M2-7h5v5h-5z M-7 2h5v5h-5z M2 2h5v5h-5z',
       Gamepad: 'M-4-6H4A5 5 0 0 1 9-1V1A5 5 0 0 1 4 6H-4A5 5 0 0 1-9 1V-1A5 5 0 0 1-4-6Z M-6 0h4 M-4-2v4 M3 1h.5 M6-1h.5',
       Settings: 'M3 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M0-6v-2 M0 6v2 M-6 0h-2 M6 0h2 M-4-4l-1.5-1.5 M4-4l1.5-1.5 M-4 4l-1.5 1.5 M4 4l1.5 1.5',
+      Social: 'M-3 0a4 4 0 1 0 0-8a4 4 0 1 0 0 8M-9 8v-2q6-9 12 0v2M6-5v7M3-2h6',
       Configs: 'M-8-5h5l2 2h9v9H-8Z',
     };
     const base = { HUD: 'All', Performance: 'Tweaks', Other: 'Visual' }[id] || id;
@@ -307,7 +311,12 @@
   }
 
   function moduleSwitch(module, inDetail = false) {
-    const node = button('', inDetail ? 'mp-action mp-detail-switch' : 'mp-switch', () => toggleModule(module));
+    const node = button('', inDetail ? 'mp-action mp-detail-switch' : 'mp-switch', () => {
+      if (!inDetail && page === 'modules' && selected !== module.id) {
+        node.closest('.mp-row')?.querySelector('.mp-module')?.click();
+      }
+      toggleModule(module);
+    });
     node.dataset.toggleModule = module.id;
     node.setAttribute('role', 'switch');
     node.setAttribute('aria-label', module.name);
@@ -317,15 +326,154 @@
   }
 
   function setAtlasFrame(art, module) {
+    if (drawnIcons.has(module.id)) return;
     const base = native[module.id][1];
     if (base === null || base === undefined) return;
     const frame = base + Number(Boolean(state.enabled[module.id]));
     const { w, h, cols, tw, th, gx, gy } = previews.idle;
     const col = frame % cols;
     const row = Math.floor(frame / cols);
+    if (module.id === 'fps_counter') {
+      art.classList.add('fps-art');
+      art.textContent = '– FPS';
+      return;
+    }
     const idleLayer = art.firstElementChild;
     if (idleLayer) {
       idleLayer.style.backgroundPosition = (col * (tw + gx) / (w - tw) * 100) + '% ' + (row * (th + gy) / (h - th) * 100) + '%';
+    }
+  }
+
+  const drawnIcons = new Set(['low_hp', 'hide_recipes', 'hitbox', 'motion_blur', 'crosshair', 'fullbright', 'zoom', 'music_player', 'cps_counter', 'cps_limiter']);
+  function paintIcon(art, id, now) {
+    const canvas = art.firstElementChild;
+    const enabled = !!state.enabled[id];
+    const active = !reducedMotion.matches && id === selected;
+    const time = active ? Math.max(0, now - previewStarted) / 1000 : 0;
+    const accent = root.style.getPropertyValue('--mp-accent') || '#d65959';
+    const end = {hide_recipes: .32, hitbox: .40}[id];
+    const hpTime = lowHpStart == null || reducedMotion.matches ? 0 : (now - lowHpStart) / 1000;
+    const moving = !reducedMotion.matches && ((id === 'low_hp' && hpTime > 0 && hpTime < 1.24) || (id === 'music_player' && enabled) || (id === 'zoom' && enabled) || (active && (end ? time < end : !['zoom','fullbright','low_hp'].includes(id))));
+    const key = [active, enabled, accent, reducedMotion.matches].join();
+    if (art.lastKey === key && !moving && !art.moving) return;
+    if (art.enabled !== enabled) {
+      art.from = art.light ?? Number(enabled);
+      art.enabled = enabled;
+      art.since = now;
+    }
+    art.lastKey = key;
+    const fade = reducedMotion.matches ? 1 : Math.min(1, (now - art.since) / (id === 'zoom' ? 230 : 340));
+    art.light = art.from + (Number(enabled) - art.from) * fade;
+    art.moving = moving || (fade < 1 && (id === 'fullbright' || id === 'zoom'));
+    const g = canvas.getContext('2d');
+    g.setTransform(3, 0, 0, 3, 168, 66);
+    g.clearRect(-56, -22, 112, 44);
+    const ink = '#f1f0ea91';
+    const gray = n => 'rgb(' + [n,n,n].join(',') + ')';
+    const ease = t => 1 - (1 - clamp(t, 0, 1)) ** 3;
+    function box(x,y,w,h,color,r=0,stroke=null) {
+      g.beginPath();
+      g.roundRect(x-w/2,y-h/2,w,h,r);
+      if (color) { g.fillStyle=color; g.fill(); }
+      if (stroke) { g.strokeStyle=stroke; g.lineWidth=1; g.stroke(); }
+    }
+    function line(x,y,a,b,w,color) {
+      g.beginPath(); g.moveTo(x,y); g.lineTo(a,b);
+      g.lineWidth=w; g.strokeStyle=color; g.stroke();
+    }
+    if (id === 'hide_recipes') {
+      for (const y of [-6,6]) for (let x=-24;x<=24;x+=12) box(x,y,9,9,null,1,ink);
+      const t = active ? ease(time/.32) : Number(enabled);
+      line(-31,14,-31+62*t,14-28*t,2,accent);
+    } else if (id === 'hitbox') {
+      const face = (x,y) => [[x-14,y-18],[x+14,y-18],[x+14,y+18],[x-14,y+18]];
+      const front = face(-3,2), back = face(3,-2);
+      function edges(start,alpha,points,to) {
+        const t = active ? clamp((time-start)/.27,0,1) : Number(enabled);
+        const k = t*t*(3-2*t);
+        g.globalAlpha = alpha*k/255;
+        points.forEach(([x,y],i) => {
+          const [a,b] = to ? to[i] : points[(i+1)%4];
+          line(x,y,x+(a-x)*k,y+(b-y)*k,.95,accent);
+        });
+        g.globalAlpha=1;
+      }
+      edges(0,108,back);
+      edges(.065,166,back,front);
+      for (const [x,y,w,h,n] of [[0,-10.5,9,9,232],[0,-1,8,10,177],[-6,-.5,4,11,151],[6,-.5,4,11,136],[-2,9.5,4,11,156],[2,9.5,4,11,143]]) box(x,y,w,h,gray(n));
+      for (const x of [-2,2]) box(x,-10,1.2,1.15,gray(79));
+      edges(.13,231,front);
+    } else if (id === 'crosshair') {
+      const pulse = start => Math.sin(Math.PI*clamp((time%4.35-start)/1.65,0,1))**4;
+      const w=2.4+.85*pulse(0), len=7+2.6*pulse(1.35), gap=4-1.7*pulse(2.7);
+      for (const sign of [-1,1]) {
+        const d=sign*(gap+len/2);
+        box(d,0,len,w,'white'); box(0,d,w,len,'white');
+      }
+    } else if (id === 'motion_blur') {
+      const pos = t => Math.sin(t*Math.PI)*29*ease(t/.24);
+      for (let i=enabled && active ? 5 : 0;i>=0;i--) {
+        g.globalAlpha=i ? (151-25*i)/255 : 1;
+        box(pos(Math.max(0,time-i*.043)),0,15,20,'#e82e42',7);
+      }
+    } else if (id === 'music_player') {
+      const phase=now/1000;
+      [8,16,24,12,20,9,14].forEach((base,i)=>{
+        const h=moving ? 15+6*Math.sin(phase*(2.1+i*.43)+i*2.37)+3*Math.sin(phase*(3.9-i*.24)+i*1.71) : base;
+        box((i-3)*6,0,2.8,h,'#e82e42',1.4);
+      });
+    } else if (id === 'fullbright' || id === 'low_hp') {
+      const hp = id === 'low_hp';
+      g.save();
+      if (hp) g.scale(96/62,38/34);
+      const tone = (a,b) => gray(Math.round(a+(b-a)*(hp ? .1 : art.light)));
+      box(0,0,62,34,tone(76,205),3);
+      box(17,-9,6,6,tone(184,255));
+      for (const [tops,color] of [[[6,2,5,2,0],tone(116,135)],[[12,10,13,10,8],tone(48,57)]]) {
+        tops.forEach((top,i)=>box((i-2)*12.4,(top+17)/2,12.5,17-top,color));
+      }
+      g.restore();
+      if (hp) {
+        if (enabled && hpTime > .93) {
+          g.save();
+          g.shadowColor = 'rgba(232,46,66,' + .85*clamp((hpTime-.93)/.28,0,1) + ')';
+          g.shadowBlur = 24;
+          g.beginPath(); g.rect(-48,-19,96,38); g.clip();
+          g.strokeStyle='#e82e42'; g.lineWidth=12; g.strokeRect(-54,-25,108,50);
+          g.restore();
+        }
+        const rows=['011000110','122101221','123212321','122222221','012222210','001222100','000121000','000010000'];
+        for(let i=0;i<5;i++){
+          const t=clamp((hpTime-.18-(4-i)*.25)/.30,0,1);
+          const fill=1-t*t*(3-2*t)*(i===0 ? 0 : i===1 ? .5 : 1);
+          rows.forEach((row,y)=>Array.from(row).forEach((v,x)=>{
+            if(v==='0') return;
+            const brightness=v==='1' ? 127 : 40+(v==='3'?215:172)*clamp(fill*8-x+.5,0,1);
+            box((i-2)*18+(x-4)*1.5,(y-3.5)*1.5,1.5,1.5,gray(brightness));
+          }));
+        }
+      }
+    } else if (id === 'zoom') {
+      for (const x of [-1,1]) for (const y of [-1,1]) {
+        line(20*x,17*y,12*x,17*y,1.4,ink); line(20*x,17*y,20*x,9*y,1.4,ink);
+      }
+      const k=.65+(reducedMotion.matches ? 0 : art.light*(1-Math.cos((now-art.since)*.0027))*.22);
+      for (const [points,n] of [[[[0,-10],[9,-5],[0,0],[-9,-5]],225],[[[-9,-5],[0,0],[0,10],[-9,5]],105],[[[0,0],[9,-5],[9,5],[0,10]],157]]) {
+        g.beginPath(); for (const [x,y] of points) g.lineTo(x*k,y*k);
+        g.closePath(); g.fillStyle=gray(n); g.fill(); g.strokeStyle='#eee'; g.lineWidth=.75; g.stroke();
+      }
+    } else {
+      const cy=id==='cps_limiter' ? -7 : 0;
+      const click=(p,s)=>active ? Math.max(0,1-((time+s)%p)/p/.55)**2 : 0;
+      box(-34,cy-7,8,10,'rgba(255,255,255,'+(.094+.686*click(.27,0))+')',3);
+      box(-30,cy,19,29,null,7,'white');
+      line(-39,cy-2,-21,cy-2,1,ink); line(-30,cy-14,-30,cy-2,1,ink); line(-14,cy-12,-14,cy+12,1,'#ffffff30');
+      g.textAlign='center'; g.textBaseline='middle'; g.font='bold 10px Arial';
+      for (const [label,x,p,s] of [['LB',2,.39,.16],['RB',27,.48,.33]]) {
+        box(x,cy,22,16,'rgba(255,255,255,'+(.07+.49*click(p,s))+')',4,'white');
+        g.fillStyle='#fff'; g.fillText(label,x,cy);
+      }
+      if (cy) g.fillText(enabled ? '20 → 15 CPS' : '20 → 20 CPS',0,14);
     }
   }
 
@@ -334,15 +482,28 @@
     const art = make('div', 'mp-native-art');
     art.dataset.art = module.id;
     art.setAttribute('aria-hidden', 'true');
+    if (drawnIcons.has(module.id)) {
+      const canvas = make('canvas', 'mp-icon-canvas');
+      canvas.width = 336;
+      canvas.height = 132;
+      art.append(canvas);
+      animatedArt.add(art);
+      return art;
+    }
     const idleLayer = make('span', 'mp-idle-layer');
     art.append(idleLayer);
     setAtlasFrame(art, module);
-    if (previews.clips[module.id]) animatedArt.add(art);
+    if (previews.clips[module.id] && module.id !== 'fps_counter') animatedArt.add(art);
     return art;
   }
 
+  let motionId;
+  let lowHpStart;
   function startPreview() {
+    if (motionId === selected && (selected === "motion_blur" || selected === "keep_cursor_pos")) return;
+    motionId = selected;
     previewStarted = performance.now();
+    if (selected === 'low_hp') lowHpStart ??= previewStarted;
   }
 
   function getClipUrl(offset, length) {
@@ -354,12 +515,26 @@
     return url;
   }
 
+  let fpsStart = 0;
+  let frames = 0;
   function paintModuleMotion(now) {
+    if (!fpsStart || now - fpsStart > 2000) { fpsStart = now; frames = 0; }
+    frames++;
+    if (now - fpsStart >= 500) {
+      const fps = Math.round(frames * 1000 / (now - fpsStart));
+      root.querySelectorAll('.fps-art').forEach(node => { node.textContent = fps + ' FPS'; });
+      fpsStart = now;
+      frames = 0;
+    }
     for (const art of animatedArt) {
       if (!art.isConnected) { animatedArt.delete(art); continue; }
       const id = art.dataset.art;
+      if (drawnIcons.has(id)) {
+        paintIcon(art, id, now);
+        continue;
+      }
       const entry = previews.clips[id];
-      const clip = id === selected && !reducedMotion.matches && motionBuffer && entry
+      const clip = (id === selected || (id === 'weather' && state.enabled[id])) && !reducedMotion.matches && motionBuffer && entry
         ? entry[Number(Boolean(state.enabled[id]))] : null;
       if (!clip) {
         if (art.classList.contains('is-animated')) {
@@ -385,7 +560,9 @@
       let layer = art.querySelector('.mp-motion-layer');
       if (!layer) {
         layer = make('span', 'mp-motion-layer');
-        art.append(layer);
+        const bounds = make('span', 'mp-clip-bounds');
+        bounds.append(layer);
+        art.append(bounds);
       }
       if (layer.dataset.clipOffset !== String(offset)) {
         layer.dataset.clipOffset = String(offset);
@@ -498,6 +675,19 @@
       refreshSample();
     };
     const value = get(module.id, field.id);
+    if (module.id === 'gamepad_viewer' && field.type === 'select') {
+      const choices = make('div', 'pad-choices');
+      const labels = field.id === 'skin' ? ['classic','v4pro','dualshock 4','tarantula 8k','machenike f1','zv ultimate'] : field.options.map(o => tr(o).toLowerCase());
+      labels.forEach((label, index) => {
+        const option = button(label, 'pad-choice', () => {
+          apply(index);
+          Array.from(choices.children).forEach((child, i) => child.setAttribute('aria-pressed', String(i === index)));
+        });
+        option.setAttribute('aria-pressed', String(index === value));
+        choices.append(option);
+      });
+      return choices;
+    }
     if (field.type === 'key') return keyControl(field.label, value, apply);
     const row = make('label', 'mp-field mp-' + field.type);
     if (field.skin) row.dataset.previewSkin = field.skin;
@@ -518,7 +708,7 @@
       } else if (field.type === 'range') {
         Object.assign(input, { min: field.min, max: field.max, step: field.step, value });
         const percent = module.id === 'menu_settings' && ['scale', 'width', 'height', 'background', 'scrim'].includes(field.id);
-        const display = () => percent ? Math.round(input.valueAsNumber * 100) + '%' : input.value;
+        const display = () => module.id === 'gamepad_viewer' ? input.valueAsNumber.toFixed(field.id === 'size' ? 2 : 3) : percent ? Math.round(input.valueAsNumber * 100) + '%' : input.value;
         const output = make('output', '', display());
         row.append(output);
         input.addEventListener('input', () => { output.value = display(); apply(input.valueAsNumber); });
@@ -666,9 +856,14 @@
         group.open = true;
         group.querySelector('summary').focus();
       }));
-      fields.append(skinColors);
+      fields.classList.add('pad-fields');
+      skinColors.querySelector('summary').textContent = 'colors';
+      const [skins, corners, size, opacity] = fields.children;
+      size.querySelector('span').textContent = 'scale';
+      opacity.querySelector('span').textContent = 'opacity';
+      fields.replaceChildren(skins, skinColors, size, opacity, corners, button('move on screen (HUD editor)', 'mp-action', () => changePage('hud')));
     }
-    if (module.access !== 'settings') {
+    if (module.access !== 'settings' && module.id !== 'gamepad_viewer') {
       fields.append(keyControl('Бинд модуля|Module bind', state.binds[module.id], value => {
         state.binds[module.id] = value;
         save();
@@ -1350,14 +1545,14 @@
     if (!sample || !sampleFor[selected]) return;
     if (selected === 'gamepad_viewer' && sampleCanvas?.isConnected) {
       sampleCanvas.style.opacity = get(selected, 'opacity');
-      sampleCanvas.style.width = Math.min(100, 75 * get(selected, 'size')) + '%';
+      sampleCanvas.style.width = Math.min(200, 94 * get(selected, 'size')) + 'px';
       return;
     }
     const item = sampleFor[selected]();
     if (selected !== 'low_hp' && selected !== 'controllin_tag' && selected !== 'gamepad_viewer' && selected !== 'music_player' && selected !== 'perf_engine' && selected !== 'replay') {
       item.style.fontSize = (get(selected, 'size') ?? 1) + 'em';
     }
-    if (selected === 'gamepad_viewer') item.style.width = Math.min(100, 75 * get(selected, 'size')) + '%';
+    if (selected === 'gamepad_viewer') item.style.width = Math.min(200, 94 * get(selected, 'size')) + 'px';
     sample.replaceChildren(item);
   }
 
@@ -1440,7 +1635,7 @@
 
   if (proPill) proPill.addEventListener('click', openPro);
   hudButton.addEventListener('click', () => changePage(page === 'hud' ? 'modules' : 'hud'));
-  visibilityButton.addEventListener('click', toggleVisibility);
+  visibilityButton.addEventListener('click', () => demo.classList.contains('expanded') ? expandPreview(false) : toggleVisibility());
   root.querySelector('[data-preview-eject]').addEventListener('click', () => { if (!collapsed) toggleVisibility(); });
   const grip = root.querySelector('.mp-grip');
   let offset = [0, 0];
@@ -1539,10 +1734,28 @@
     if (collapsed) return;
     if (!reducedMotion.matches && !motionBuffer && !motionLoading) {
       motionLoading = true;
-      fetch('menu-preview-121-motion.bin')
-        .then(res => res.ok ? res.arrayBuffer() : null)
-        .then(buf => { motionBuffer = buf; })
-        .catch(() => {})
+      const load = location.protocol === 'file:' ? new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'menu-preview-motion.js';
+        script.onload = () => {
+          try {
+            const bytes = atob(window.controllinMotion);
+            const buffer = new Uint8Array(bytes.length);
+            for (let i = 0; i < bytes.length; ++i) buffer[i] = bytes.charCodeAt(i);
+            resolve(buffer.buffer);
+          } catch (error) { reject(error); }
+          finally { delete window.controllinMotion; script.remove(); }
+        };
+        script.onerror = reject;
+        document.head.append(script);
+      }) : fetch('menu-preview-121-motion.bin').then(res => {
+        if (!res.ok) throw Error(String(res.status));
+        return res.arrayBuffer();
+      });
+      load.then(buf => {
+          motionBuffer = buf;
+        })
+        .catch(() => announce('Preview animations unavailable'))
         .finally(() => { motionLoading = false; });
     }
     if (openedOnScreen) return;
@@ -1605,14 +1818,38 @@
     requestAnimationFrame(frame);
   }
 
+  const demo = root.closest('.demo');
+  const expand = demo.querySelector('.expand');
+  function expandPreview(open) {
+    demo.classList.toggle('expanded', open);
+    expand.setAttribute('aria-expanded', String(open));
+    if (open && collapsed) toggleVisibility();
+    root.style.setProperty('--mp-drag-x', '0px');
+    root.style.setProperty('--mp-drag-y', '0px');
+    offset = [0, 0];
+    if (!open && location.hash === '#menu-preview') history.replaceState(null, '', '#top');
+  }
+  expand.addEventListener('click', () => expandPreview(!demo.classList.contains('expanded')));
+  window.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !root.querySelector('dialog[open]')) expandPreview(false);
+  });
+  window.addEventListener('hashchange', () => expandPreview(location.hash === '#menu-preview'));
+  root.querySelectorAll('.servers button').forEach(play => play.addEventListener('click', () => {
+    const host = play.parentNode.querySelector('code').textContent;
+    announce((document.documentElement.lang === 'ru' ? 'Демо · Адрес для подключения в Minecraft: ' : 'Demo · Connect in Minecraft: ') + host);
+  }));
+  root.querySelector('.diagnostics').addEventListener('toggle', event => {
+    event.currentTarget.querySelector('output').textContent = 'Web preview · ' + modules.length + ' modules · ' + Object.values(state.enabled).filter(Boolean).length + ' enabled';
+  });
   root.hidden = false;
   render();
   const openPreview = () => {
-    if (location.hash === '#menu-preview' && collapsed) toggleVisibility();
+    if (['', '#top', '#menu-preview'].includes(location.hash) && collapsed) toggleVisibility();
   };
   window.addEventListener('hashchange', openPreview);
   document.querySelectorAll('a[href="#menu-preview"]').forEach(link => link.addEventListener('click', openPreview));
   openPreview();
+  if (location.hash === '#menu-preview') expandPreview(true);
   if (activeOnScreen) onScreen();
   requestAnimationFrame(frame);
 })();
