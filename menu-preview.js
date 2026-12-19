@@ -677,7 +677,7 @@
     const value = get(module.id, field.id);
     if (module.id === 'gamepad_viewer' && field.type === 'select') {
       const choices = make('div', 'pad-choices');
-      const labels = field.id === 'skin' ? ['classic','v4pro','dualshock 4','tarantula 8k','machenike f1','zv ultimate'] : field.options.map(o => tr(o).toLowerCase());
+      const labels = field.id === 'skin' ? ['classic','v4pro','dualshock 4','tarantula 8k','machenike f1'] : field.options.map(o => tr(o).toLowerCase());
       labels.forEach((label, index) => {
         const option = button(label, 'pad-choice', () => {
           apply(index);

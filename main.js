@@ -34,7 +34,7 @@
     }
     if (loaded) return;
     loaded = true;
-    for (const src of ['menu-preview-data.js?v=6', 'menu-preview.js?v=8']) {
+    for (const src of ['menu-preview-data.js?v=7', 'menu-preview.js?v=9']) {
       const script = document.createElement('script');
       script.async = false;
       script.src = src;

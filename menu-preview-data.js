@@ -159,7 +159,7 @@ window.ControllinMenuPreview = (() => {
   const range = (id, label, min, max, step, value) => ({ id, label, min, max, step, value, type: 'range' });
   const select = (id, label, options, value = 0) => ({ id, label, options, value, type: 'select' });
   const color = (id, label, value) => ({ id, label, value, type: 'color' });
-  const skinNames = ['classic', 'v4pro', 'ds4', 't8k', 'f1', 'zv'];
+  const skinNames = ['classic', 'v4pro', 'ds4', 't8k', 'f1'];
   const skinColor = (skin, part, label, value) => ({ ...color(skin + '.' + part, label, value), skin });
   const key = (id, label, value = '') => ({ id, label, value, type: 'key' });
   const corner = (value = 0) => select('corner', 'Угол экрана|Screen corner', [
@@ -202,7 +202,7 @@ window.ControllinMenuPreview = (() => {
     gamepad_cursor_sensitivity: [range('sensitivity', 'Чувствительность курсора|Cursor sens', .1, 10, .05, 1)],
     gamepad_camera_deadzone: [range('deadzone', 'Мёртвая зона камеры|Camera dead zone', 0, 1, .01, .3)],
     gamepad_viewer: [
-      select('skin', 'Скин|Skin', ['Classic', 'V4 Pro', 'DualShock 4', 'Tarantula 8K', 'Machenike F1', 'ZV Ultimate'], 1),
+      select('skin', 'Скин|Skin', ['Classic', 'V4 Pro', 'DualShock 4', 'Tarantula 8K', 'Machenike F1'], 1),
       corner(3), size(), opacity(),
       skinColor('classic', 'panel', 'Панель|Panel', '#000000'),
       skinColor('classic', 'buttons', 'Кнопки|Buttons', '#ffffff'),
@@ -252,7 +252,6 @@ window.ControllinMenuPreview = (() => {
       skinColor('f1', 'buttons', 'Кнопки|Buttons', '#d2d3d7'),
       skinColor('f1', 'letters', 'Надписи|Letters', '#fbfbfd'),
       skinColor('f1', 'pressed', 'Цвет нажатия|Pressed', '#2f80ff'),
-      skinColor('zv', 'pressed', 'Цвет нажатия|Pressed', '#00bbee'),
     ],
     gamepad_battery: [corner(1), size(), check('level', 'Показывать заряд|Show battery level', true),
       check('name', 'Показывать название геймпада|Show controller name'), check('warn', 'Предупреждать о низком заряде|Low battery warning', true)],
