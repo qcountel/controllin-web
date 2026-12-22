@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nShQ0zfy6S8qcB/BRFoyqRjc6J+xW/2f29miJJBTEkU='; style-src 'sha256-CoxGHiWsr4L/Yd6K6UmB3LkQ2BMZ1yejBF0wp6sOBIU='; base-uri 'none'; form-action 'none'">
+  <title>Активация · Controllin PRO</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at top, #321829, #09090c 68%); color: #fcf9fa; font: 16px/1.55 system-ui, sans-serif }
+    main { width: min(100%, 460px) }
+    b { color: #ff91bb; letter-spacing: .12em; font-size: 13px }
+    h1 { margin: .4em 0; font-size: clamp(30px, 6vw, 42px); line-height: 1.12; letter-spacing: -.04em }
+    p { color: #d3cad2 }
+    a { color: #ff91bb }
+    button { width: 100%; background: #ff86ad; color: #230817; padding: 16px; border: 0; border-radius: 12px; font: 650 16px system-ui; cursor: pointer; margin: 12px 0 }
+    button:hover { background: #ffabc7 }
+    small { display: block; color: #beb3bc; margin: 12px 0 }
+  </style>
+</head>
+<body>
+  <main>
+    <b>CONTROLLIN PRO</b>
+    <h1>Активация на ПК</h1>
+    <p id="status" role="status">Откройте свежую ссылку из сообщения с ключом в Telegram на игровом ПК с Windows. Для активации нужен JavaScript.</p>
+    <button hidden type="button">Открыть в лаунчере</button>
+    <small>Запустите <a href="./">обновлённый лаунчер</a> один раз, затем разрешите браузеру открыть Controllin. Подтвердите привязку только на своём ПК.</small>
+    <small>Если ссылка устарела, нажмите «Обновить ссылку» в боте. Ключ также можно ввести вручную на вкладке PRO.</small>
+  </main>
+  <script>
+    const ticket = location.hash.slice(1);
+    if (location.hash) history.replaceState(null, "", location.pathname);
+    const statusLine = document.querySelector("#status");
+    if (/^[0-9a-f]{32}$/.test(ticket)) {
+      statusLine.textContent = "После подтверждения подписка привяжется к этому компьютеру. Ссылка действует 10 минут. Никому её не пересылайте.";
+      const button = document.querySelector("button");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        location.href = "controllin://activate/" + ticket;
+      });
+    } else {
+      statusLine.textContent = "Ссылка неполная. Откройте её заново из сообщения с ключом в Telegram.";
+    }
+  </script>
+</body>
+</html>
