@@ -15,7 +15,6 @@
   catalog.set('No Cam Reset', ['Сервер больше не разворачивает камеру.', 'Keeps your camera rotation during server corrections.']);
   catalog.set('Ping Fix', ['Настройки очереди отправки и диагностики пинга.', 'Send queue settings and ping diagnostics.']);
   catalog.set('GUI Scaler', ['Настройка масштаба интерфейса Minecraft.', 'Adjusts the Minecraft GUI scale.']);
-  catalog.set('Shaders', ['Встроенные шейдеры с пресетами качества.', 'Built-in shaders with quality presets.']);
 
   const search = root.querySelector('.mp-search');
   const categoryNav = root.querySelector('.mp-categories');
@@ -1453,16 +1452,12 @@
     return card;
   }
 
-  function demoPerfEngine() {
+  function demoShaders() {
     const card = make('div', 'mp-perf-sample');
     const pills = make('div', 'mp-perf-pills');
-    for (const [label, active] of [
-      ['HUD Cache', get('perf_engine', 'hudCache')],
-      ['Entity Culling', get('perf_engine', 'entityCulling')],
-      ['Font & Nametags', true],
-    ]) {
-      const pill = make('span', 'mp-perf-pill', label);
-      pill.classList.toggle('is-on', Boolean(active));
+    for (const option of settings.shaders) {
+      const label = tr(option.options[get('shaders', option.id)] ?? option.options[option.value]);
+      const pill = make('span', 'mp-perf-pill is-on', label);
       pills.append(pill);
     }
     card.append(pills);
@@ -1536,7 +1531,7 @@
       return target;
     },
     music_player: demoMusicPlayer,
-    perf_engine: demoPerfEngine,
+    shaders: demoShaders,
     replay: demoReplay,
   };
 
@@ -1549,7 +1544,7 @@
       return;
     }
     const item = sampleFor[selected]();
-    if (selected !== 'low_hp' && selected !== 'controllin_tag' && selected !== 'gamepad_viewer' && selected !== 'music_player' && selected !== 'perf_engine' && selected !== 'replay') {
+    if (selected !== 'low_hp' && selected !== 'controllin_tag' && selected !== 'gamepad_viewer' && selected !== 'music_player' && selected !== 'shaders' && selected !== 'replay') {
       item.style.fontSize = (get(selected, 'size') ?? 1) + 'em';
     }
     if (selected === 'gamepad_viewer') item.style.width = Math.min(200, 94 * get(selected, 'size')) + 'px';
